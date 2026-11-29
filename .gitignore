@@ -1,0 +1,9 @@
+# 公開リポジトリなので、個人データは上げない
+*.csv
+バックアップ/
+ChatGPT Image*.png
+*.MOV
+*.mov
+*.JPG
+*.jpg
+*.HEIC
