@@ -1932,7 +1932,7 @@
 // ===== データ =====
 // 表示用バージョン。iPhoneが古い版をキャッシュしていないか確認するための目印。
 // 「記録する」ページ最下部に表示される。更新のたびに日付を上げること。
-const APP_VERSION = '2026-11-29a';
+const APP_VERSION = '2026-12-04a';
 
 // パターン別デフォルト種目
 const EXERCISES = {
@@ -2424,7 +2424,7 @@ function makeExSelect(blockId, selectedName) {
 }
 
 function makeExBlock(name, blockId, removable) {
-  const setRows = [makeSetRow(blockId, 0), makeSetRow(blockId, 1), makeSetRow(blockId, 2), makeSetRow(blockId, 3)].join('');
+  const setRows = [makeSetRow(blockId, 0), makeSetRow(blockId, 1), makeSetRow(blockId, 2), makeSetRow(blockId, 3), makeSetRow(blockId, 4)].join('');
   return `
     <div class="record-exercise" id="ex-block-${blockId}">
       <div class="record-ex-header">
