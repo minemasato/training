@@ -212,7 +212,7 @@
   #rest-timer-badge { position: sticky; top: 104px; z-index: 150; background: #1a1a1a; color: white; border-radius: 12px; padding: 12px 16px; font-size: 16px; font-weight: 700; text-align: center; display: none; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); cursor: pointer; }
 
   .pattern-select-row { display: flex; gap: 6px; margin-bottom: 14px; }
-  .pattern-select-row-2 { align-items: center; margin-top: -8px; gap: 3px; }
+  .pattern-select-row-2 { align-items: center; gap: 3px; }
   .pattern-select-row-2 .pattern-select-btn { font-size: 11px; padding: 7px 0; white-space: nowrap; }
   .plan-tag-inline { flex: 0 0 auto; font-size: 10px; font-weight: 700; color: #b8a88a; letter-spacing: 0.5px; }
   .pattern-select-btn { flex: 1; padding: 8px 3px; font-size: 12px; font-weight: 600; border: 1px solid #eee; border-radius: 8px; background: white; color: #888; cursor: pointer; }
@@ -241,6 +241,8 @@
   .pat-sat { background: #e0f2fe; color: #075985; }
   .pat-thu { background: #dcfce7; color: #166534; }
   .pat-fri { background: #f3e8ff; color: #6b21a8; }
+  .pat-free { background: #f1f1ee; color: #555; border: 1px dashed #bbb; }
+  .pattern-select-btn.pat-free-btn { border-style: dashed; }
   .history-exercises { font-size: 12px; color: #888; line-height: 1.6; }
   .history-detail { display: none; margin-top: 10px; border-top: 1px solid #f0f0f0; padding-top: 10px; }
   .history-detail.open { display: block; }
@@ -350,14 +352,7 @@
 <!-- ===== プログラムページ ===== -->
 <div id="page-program" class="page active">
   <div class="pattern-bar">
-    <button class="pat-btn active" data-pat="smith" onclick="showPattern('smith', this)">A｜スミスマシン</button>
-    <button class="pat-btn" data-pat="dumbbell" onclick="showPattern('dumbbell', this)">B｜ダンベル</button>
-    <button class="pat-btn" data-pat="machine" onclick="showPattern('machine', this)">C｜マシン</button>
-    <button class="pat-btn" data-pat="home" onclick="showPattern('home', this)">D｜自宅</button>
-  </div>
-  <div class="pattern-bar pattern-bar-2">
-    <span class="plan-tag">週6</span>
-    <button class="pat-btn" data-pat="mon" onclick="showPattern('mon', this)">月｜脚肩</button>
+    <button class="pat-btn active" data-pat="mon" onclick="showPattern('mon', this)">月｜脚肩</button>
     <button class="pat-btn" data-pat="tue" onclick="showPattern('tue', this)">火｜胸背</button>
     <button class="pat-btn" data-pat="wed" onclick="showPattern('wed', this)">水｜肩</button>
     <button class="pat-btn" data-pat="thu" onclick="showPattern('thu', this)">木｜後鎖</button>
@@ -365,489 +360,8 @@
     <button class="pat-btn" data-pat="sat" onclick="showPattern('sat', this)">土｜腹筋</button>
   </div>
 
-  <!-- パターンA -->
-  <div id="pat-smith" class="program-content active">
-    <div style="padding:12px 16px 0;"><div class="pattern-header"><span class="pattern-desc">下半身・背中メインの日</span><span class="time-badge">55〜65分</span></div></div>
-    <div style="padding:0 16px 80px;">
-    <p class="section-title">メイン種目</p>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">バーベルスクワット（パワーラック）</span><span class="badge badge-leg">脚・臀部</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-warm"><td>1</td><td>20kg</td><td>15reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-warm"><td>2</td><td>40kg</td><td>5reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>55kg</td><td>10〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>55kg</td><td>10〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>5</td><td>55kg</td><td>10〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：メインセット間 1〜2分　⭐<b>55kg</b>で10〜12回×3。11/9に52.5kg×12×3を達成して昇格。11/16に12回×3（1回目）、11/23は8・10・12回。もう1回そろったら57.5kgへ。🔥メインの前に40kg×5のウォームアップ。⚠️必ずセーフティバーを膝下の高さに設置。混雑時はスミスマシンへ（<b>重量が変わるので別種目として記録</b>）</p>
-      <button class="form-toggle" onclick="toggleAlt(this)">⚠️ フォームの注意点（10/5 動画チェック）</button>
-      <div class="form-body">
-        <div class="form-item"><div class="form-item-label">👟 靴</div><div class="form-item-text"><b>クッション性の高いランニングシューズはNG。</b>柔らかい靴底が沈んでグラグラの原因になります。フラットな靴（コンバース系）か、靴を脱いで靴下でもOK</div></div>
-        <div class="form-item"><div class="form-item-label">🦶 スタンス</div><div class="form-item-text">動画では狭めでした。<b>肩幅＋拳1〜2個分</b>に広げ、<b>つま先を15〜30度外側</b>へ。膝はつま先と同じ方向に開く</div></div>
-        <div class="form-item"><div class="form-item-label">📐 深さ</div><div class="form-item-text">やや浅めでした。<b>太ももが床と平行</b>まで。深さが出ないと臀部・ハムが使われず、膝だけの運動になります</div></div>
-        <div class="form-item"><div class="form-item-label">🙌 前傾</div><div class="form-item-text">前のめりが強めでした。バーを<b>肩の後ろ（僧帽筋の上）にしっかり乗せ</b>、胸を張って視線は前〜やや下。<b>お尻を後ろに引きながら真下に落ちる</b>イメージ</div></div>
-        <div class="form-item"><div class="form-item-label">🫁 体幹</div><div class="form-item-text">下げる前に<b>息を吸って腹圧をかけ</b>、立ち上がりきってから吐く。各レップで吸い直す</div></div>
-        <div class="form-item"><div class="form-item-label">🏋️ 準備</div><div class="form-item-text"><b>種目としては増やしません。</b>ウォームアップの20kg×15回を「深さと背中の張りを確かめる回」として丁寧にやれば十分です。グラグラが気になる日だけ、その前にゴブレットスクワット（ダンベル10kgを胸の前）10回を足してもOK（記録不要）</div></div>
-        <p class="form-foot">✅ 良かった点：<b>背中は丸まっておらず、膝も内に入っていません</b>。危険なクセはないので、重量は50kg据え置きのまま上の6点だけ直していけば大丈夫です。<br>📹 次回は<b>横からの動画</b>を撮ってください（深さと前傾は正面からだと判定しきれません）</p>
-      </div>
-      <button class="alt-toggle" onclick="toggleAlt(this)">⇄ 代替：15分枠に収まらない場合</button>
-      <div class="alt-body">
-        <p class="alt-name">ブルガリアンスクワット（ダンベル）</p>
-        <div class="alt-grid">
-          <div class="alt-cell"><div class="alt-cell-label">ウォームアップ</div><div class="alt-cell-value">3kg × 10</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">メイン重量</div><div class="alt-cell-value">10kg（片手）</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">メイン回数</div><div class="alt-cell-value">10〜12reps × 3（片側）</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">休憩</div><div class="alt-cell-value">1〜2分</div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">デッドリフト（バーベル）</span><span class="badge badge-back">背中・臀部</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-warm"><td>1</td><td>20kg</td><td>8reps</td><td><span class="tag tag-warm">セットアップ確認</span></td></tr>
-          <tr class="row-warm"><td>2</td><td>30kg</td><td>5reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-warm"><td>3</td><td>45kg</td><td>3reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>57.5kg</td><td>5reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>5</td><td>57.5kg</td><td>5reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>6</td><td>57.5kg</td><td>5reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：メインセット間 2〜3分　📍<b>パワーラックのセーフティを一番下の穴にセットし、その上から引く</b>（11/5〜）。床からだと上半身がほぼ水平になり腰に来るため（11/5の動画で比較）。<br>📅<b>ランプ</b>：45kg×5×3（10/29） → 50（11/5） → 52.5（11/12） → 55（11/19・11/26） → <b>57.5（今ここ）</b> → 60。各重さで2回そろえてから次へ。<span class="highlight">この4週間はアプリが「次回+2.5kg」と出してもカードの表を優先</span>。57.5kgに戻ったらアプリの判定（5回×3が揃ったら+2.5kg）に従う。<br>⚠️<b>10回ではなく5回×3にします。</b>床引きは1回ごとに組み直す種目で、回数が増えるほど後半に背中が丸まります。<b>腰をやるのはたいてい最後の数レップ</b>。1回ごとにバーをセーフティに置いて完全に止め、組み直してから次へ（連続でバウンドさせない）。目線は2〜3m先の床、引く前に脇を締める。<br>🌅<b>朝一番は床引きに最も不利な時間帯</b>です。起床後1時間ほどは椎間板が水分を含んで硬く、前屈みに弱い状態。ウォーキング5分＋ヒップヒンジの素振り＋上の3段階ウォームアップを<b>省略しない</b>こと。<br>🛑<b>中止ライン</b>：①1回目から背中が丸まる＝重すぎる、その場で下げる ②翌日の腰の張りが48時間以上続く＝膝下からのラックプルに戻す ③1月に47kgで負傷した履歴があるので、迷ったら軽い方を選ぶ</p>
-      <button class="alt-toggle" onclick="toggleAlt(this)">⇄ 代替：15分枠に収まらない場合</button>
-      <div class="alt-body">
-        <p class="alt-name">ダンベルデッドリフト</p>
-        <div class="alt-grid">
-          <div class="alt-cell"><div class="alt-cell-label">ウォームアップ</div><div class="alt-cell-value">4kg × 10</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">メイン重量</div><div class="alt-cell-value">7〜8kg</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">メイン回数</div><div class="alt-cell-value">12〜15reps × 3</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">休憩</div><div class="alt-cell-value">1〜2分</div></div>
-        </div>
-      </div>
-    </div>
-
-    <p class="section-title">補助種目</p>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">ラットプルダウン</span><span class="badge badge-back">広背筋</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-warm"><td>1</td><td>20kg</td><td>15reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main row-top" onclick="toggleSet(this)"><td>2</td><td>45kg</td><td>6〜8reps</td><td><span class="tag tag-top">トップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>40kg</td><td>10〜12reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>40kg</td><td>10〜12reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：トップ後2〜3分／バックオフ間1〜2分　⭐トップ<b>45kg</b>×6〜8→<b>40kg</b>×10〜12×2。<span class="highlight">このマシンは5kg刻み</span>。10/3は50kgで5回しか引けずフォームも崩れたため一段下げた。45kgで8回きれいに引けたのが2回そろったら50kgへ。肘を引き下ろす軌道が崩れたらその時点で終了</p>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">サイドレイズ</span><span class="badge badge-shoulder">肩</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-warm"><td>1</td><td>4kg</td><td>10reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>2</td><td>7kg</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>7kg</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>7kg</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：メインセット間 1分　<b>7kg</b>で8〜12回×3（11/4に正しいフォームで6kgから再出発→11/16に6kg×12×3を達成し、11/18から7kg×10×3）。12回×3を2回そろえたら8kgへ。<br>📌<b>「ずっと10回がギリギリで成長していない」件について。</b>停滞ではなく<span class="highlight">この種目の正常な進み方</span>です。①三角筋中部は小さい筋肉で、8→9kgは<b>+12.5%</b>＝ベンチで言えば60→67.5kgに相当する跳ね幅 ②減量中は小さい単関節種目から先に伸びが止まる ③<b>週2回（月・水）やっているので回復が追いつきにくい</b>。<br>やること：重量を追わず<b>下ろすのに3秒かける</b>。同じ8kgでも効きが変わり、12回に届きます。それでも3ヶ月動かなければ、そのとき見直します</p>
-      <button class="alt-toggle" onclick="toggleAlt(this)">⇄ 代替：時間が足りない場合</button>
-      <div class="alt-body">
-        <p class="alt-name">ショルダープレスマシン</p>
-        <div class="alt-grid">
-          <div class="alt-cell"><div class="alt-cell-label">ウォームアップ</div><div class="alt-cell-value">10kg × 15</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">メイン重量</div><div class="alt-cell-value">30kg</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">メイン回数</div><div class="alt-cell-value">10reps × 3</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">休憩</div><div class="alt-cell-value">1〜2分</div></div>
-        </div>
-      </div>
-    </div>
-
-    <button class="reset-btn" onclick="resetChecks(this)">↺ チェックをリセット</button>
-    <div class="rules-section">
-      <button class="rules-toggle" onclick="toggleRules(this)">進め方のルール・スケジュール</button>
-      <div class="rules-body">
-        <div style="height:8px;"></div>
-        <div class="rule-card"><p class="rule-title">重量の上げ方（2026-09改定）</p><p class="rule-body-text">
-          <b>① 昇格の判定はトップセットで行う</b><br>
-          トップセットが<span class="highlight">8回</span>できたら次回+2.5kg（マシンは+5kg）。<b>バックオフの12回×3は待たない</b><br>
-          <b>② 最終セットは回数を決めず限界まで</b><br>
-          「12回で止める」のをやめる。出た回数をそのまま記録する<br>
-          <span style="color:#c0392b;">※デッドリフトだけは例外。トップセットを作らず52kgで定着させる</span>
-        </p></div>
-        <div class="rule-card"><p class="rule-title">なぜ変えたのか（記録の分析結果）</p><p class="rule-body-text">
-          9ヶ月分を集計したところ、<span class="highlight">ワークセットの79%が「12,12,12」のように全て同じ回数</span>＝限界まで追い込めていませんでした。またレップ帯の<span class="highlight">82%が9〜12回</span>に集中し、6〜8回の重い刺激がほぼ皆無でした。<br>
-          そこで<b>各種目の1セット目だけ重くする（トップセット）</b>方式に変更。時間は増やさず、足りていなかった「高重量」と「限界までの追い込み」を補います。
-        </p></div>
-        <div class="rule-card"><p class="rule-title">週のスケジュール</p><p class="rule-body-text">同じパターンの連続はNG。同じ部位に<span class="highlight">中2〜3日</span>空けること。</p>
-          <p style="font-size:11px;color:#aaa;margin:10px 0 5px;">週2回の例（月・木）</p>
-          <div class="schedule-row"><div class="day-cell day-a"><div class="day-label">月</div><div class="day-content">A</div></div><div class="day-cell day-rest"><div class="day-label">火</div><div class="day-content">休</div></div><div class="day-cell day-rest"><div class="day-label">水</div><div class="day-content">休</div></div><div class="day-cell day-b"><div class="day-label">木</div><div class="day-content">B</div></div><div class="day-cell day-rest"><div class="day-label">金</div><div class="day-content">休</div></div><div class="day-cell day-rest"><div class="day-label">土</div><div class="day-content">休</div></div><div class="day-cell day-rest"><div class="day-label">日</div><div class="day-content">休</div></div></div>
-          <div class="caution">器具の都合で同じパターンしかできない週は1回にとどめて回復を優先する</div>
-        </div>
-        <div class="rule-card"><p class="rule-title">バーベルデッドリフトへの戻し方</p><p class="rule-body-text">ダンベルデッドリフトが<span class="highlight">8〜9kg×12reps</span>を余裕でこなせるようになったら、バーベルを32〜35kgから再スタート</p></div>
-        <div class="rule-card"><p class="rule-title">サイドレイズの上げ方（7kg昇格済み）</p>
-          <div style="margin-top:4px;">
-            <div class="step-row"><span class="step-num">1</span><span class="step-text">7kg × 8〜10reps × 3セットをきれいに安定させる</span></div>
-            <div class="step-row"><span class="step-num">2</span><span class="step-text">7kg × 12repsまで増やす</span></div>
-            <div class="step-row"><span class="step-num">3</span><span class="step-text">安定したら8kgに上げて10repsに戻す</span></div>
-            <div class="step-row"><span class="step-num">4</span><span class="step-text">以降同じサイクルを繰り返す。12回できない日があっても焦らない</span></div>
-          </div>
-        </div>
-        <div class="tip">「全セット、最後まできれいに動かせる重量」が正しい設定。</div>
-      </div>
-    </div>
-    </div>
-  </div>
-
-  <!-- パターンB -->
-  <div id="pat-dumbbell" class="program-content">
-    <div style="padding:12px 16px 0;"><div class="pattern-header"><span class="pattern-desc">上半身（押す・引く）メインの日</span><span class="time-badge">55〜65分</span></div></div>
-    <div style="padding:0 16px 80px;">
-    <p class="section-title">メイン種目</p>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">ベンチプレス</span><span class="badge badge-chest">胸・三頭筋</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-warm"><td>1</td><td>20kg</td><td>15reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-warm"><td>2</td><td>40kg</td><td>5reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main row-top" onclick="toggleSet(this)"><td>3</td><td>55kg</td><td>6〜8reps</td><td><span class="tag tag-top">トップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>50kg</td><td>8〜10reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>5</td><td>50kg</td><td>8〜10reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：トップ後2〜3分／バックオフ間1〜2分　⭐トップ<b>55kg</b>×6〜8→<b>50kg</b>×8〜10×2。11月から胸まで深く下ろすフォームに変え、11/10は57.5kg×5回だったため一段下げた（弱くなったのではなく、可動域が広がった分）。<span class="highlight">55kgで8回を2回出したら57.5kgへ、57.5kgで8回を2回出したら60kgへ</span>。11/24は55kg×5回だがバックオフ50kg×10は出ている＝トップ前の準備不足。🔥<b>40kg×5のウォームアップを追加</b>し、次回も5回以下なら52.5kgに下げる。⚠️無人ジムなので<span class="highlight">セーフティは毎回必ず設定</span>（潰れても自力で抜けられる高さに）</p>
-      <button class="alt-toggle" onclick="toggleAlt(this)">⇄ 代替：スミスマシンが使えない場合</button>
-      <div class="alt-body">
-        <p class="alt-name">チェストプレスマシン</p>
-        <div class="alt-grid">
-          <div class="alt-cell"><div class="alt-cell-label">ウォームアップ</div><div class="alt-cell-value">20kg × 15</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">メイン重量</div><div class="alt-cell-value">47.5kg※</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">メイン回数</div><div class="alt-cell-value">10reps × 3</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">休憩</div><div class="alt-cell-value">1〜2分</div></div>
-        </div>
-        <p class="alt-note-text">※マシンにより重さの感覚が異なるため最初のセットで確認</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">ダンベルローイング</span><span class="badge badge-back">広背筋・僧帽筋</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-warm"><td>1</td><td>8kg</td><td>15reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main row-top" onclick="toggleSet(this)"><td>2</td><td>22.5kg</td><td>8〜12reps</td><td><span class="tag tag-top">トップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>20kg</td><td>10〜12reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>20kg</td><td>10〜12reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：トップ後2〜3分／バックオフ間1〜2分　⭐トップ<b>22.5kg</b>×8〜12→<b>20kg</b>×10〜12×2。11/17に左が弱く22.5kgでも引ききれなかったため一段下げた（17.5kgならしっかり引けた）。左手から始め、右は左の回数に合わせる。<span class="highlight">22.5kgで12回を2回出したら25kgへ</span></p>
-      <button class="alt-toggle" onclick="toggleAlt(this)">⇄ 代替：ダンベルスペースが混んでいる場合</button>
-      <div class="alt-body">
-        <p class="alt-name">シーテッドローマシン</p>
-        <div class="alt-grid">
-          <div class="alt-cell"><div class="alt-cell-label">ウォームアップ</div><div class="alt-cell-value">20kg × 15</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">メイン重量</div><div class="alt-cell-value">50kg</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">メイン回数</div><div class="alt-cell-value">10〜12reps × 3</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">休憩</div><div class="alt-cell-value">1〜2分</div></div>
-        </div>
-      </div>
-    </div>
-
-    <p class="section-title">補助種目（下半身1つ＋サイドレイズ）</p>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">レッグプレス（マシン）</span><span class="badge badge-leg">脚・臀部</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-warm"><td>1</td><td>40kg</td><td>15reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-warm"><td>2</td><td>80kg</td><td>5reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main row-top" onclick="toggleSet(this)"><td>3</td><td>115kg</td><td>6〜8reps</td><td><span class="tag tag-top">トップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>105kg</td><td>10〜12reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>5</td><td>105kg</td><td>10〜12reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：トップ後2〜3分／バックオフ間1〜2分　⭐トップ<b>115kg</b>×6〜8→<b>105kg</b>×10〜12×2（プレートロード式の数字）。110kg×8・100kg×12×2を2回（11/16・11/23）達成して昇格。115kgで8回を2回出したら120kgへ。🔥トップの前に80kg×5。ウェイトスタック式は表示が全く違うので、使ったらメモに残す</p>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">ブルガリアンスクワット</span><span class="badge badge-leg">脚・臀部</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-warm"><td>1</td><td>3kg</td><td>10reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>2</td><td>12.5kg</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>12.5kg</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>12.5kg</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：メインセット間 1〜2分　<b>12.5kg</b>で8〜12回×3（片手）。11/19に12.5kg×8×3でスタート。12回×3を2回そろえたら15kgへ。前足カカト重心・上体は軽い前傾まで。腰に違和感が出たら即中止<br>📹<b>11/5の動画</b>：深さ・すねの角度・足幅は良好。直すのは①目線を2〜3m先の床に（下を見て背中の上が丸まる）②前傾は今の30°前後が上限、胸を前に向けて真下に沈む ③ダンベルは肩の真下に垂らしたまま</p>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">ダンベルデッドリフト</span><span class="badge badge-back">脊柱起立筋・臀部</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-warm"><td>1</td><td>4kg</td><td>10reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>2</td><td>7〜8kg</td><td>12〜15reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>7〜8kg</td><td>12〜15reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>7〜8kg</td><td>12〜15reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：メインセット間 1〜2分　腰のリハビリ・バーベルデッドへの橋渡しとして行う日に選ぶ</p>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">サイドレイズ</span><span class="badge badge-shoulder">肩</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-warm"><td>1</td><td>4kg</td><td>10reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>2</td><td>7kg</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>7kg</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>7kg</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：メインセット間 1分　<b>7kg</b>で8〜12回×3（11/4に正しいフォームで6kgから再出発→11/16に6kg×12×3を達成し、11/18から7kg×10×3）。12回×3を2回そろえたら8kgへ。<br>📌<b>「ずっと10回がギリギリで成長していない」件について。</b>停滞ではなく<span class="highlight">この種目の正常な進み方</span>です。①三角筋中部は小さい筋肉で、8→9kgは<b>+12.5%</b>＝ベンチで言えば60→67.5kgに相当する跳ね幅 ②減量中は小さい単関節種目から先に伸びが止まる ③<b>週2回（月・水）やっているので回復が追いつきにくい</b>。<br>やること：重量を追わず<b>下ろすのに3秒かける</b>。同じ8kgでも効きが変わり、12回に届きます。それでも3ヶ月動かなければ、そのとき見直します</p>
-      <button class="alt-toggle" onclick="toggleAlt(this)">⇄ 代替：時間が足りない場合</button>
-      <div class="alt-body">
-        <p class="alt-name">ショルダープレスマシン</p>
-        <div class="alt-grid">
-          <div class="alt-cell"><div class="alt-cell-label">ウォームアップ</div><div class="alt-cell-value">10kg × 15</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">メイン重量</div><div class="alt-cell-value">30kg</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">メイン回数</div><div class="alt-cell-value">10reps × 3</div></div>
-          <div class="alt-cell"><div class="alt-cell-label">休憩</div><div class="alt-cell-value">1〜2分</div></div>
-        </div>
-      </div>
-    </div>
-
-    <button class="reset-btn" onclick="resetChecks(this)">↺ チェックをリセット</button>
-    <div class="rules-section">
-      <button class="rules-toggle" onclick="toggleRules(this)">進め方のルール・スケジュール</button>
-      <div class="rules-body">
-        <div style="height:8px;"></div>
-        <div class="rule-card"><p class="rule-title">重量の上げ方（2026-09改定）</p><p class="rule-body-text">
-          <b>トップセットが8回できたら次回+2.5kg</b>（マシンは+5kg）。バックオフの12回×3は待たない<br>
-          <b>最終セットは回数を決めず限界まで</b>。出た回数をそのまま記録する<br>
-          <span style="color:#c0392b;">※デッドリフトのみ例外。52kgで定着を優先</span>
-        </p></div>
-        <div class="rule-card"><p class="rule-title">バーベルデッドリフトへの戻し方</p><p class="rule-body-text">ダンベルデッドリフトが<span class="highlight">8〜9kg×12reps</span>余裕でこなせたら、バーベルを32〜35kgから再スタート</p></div>
-        <div class="tip">「全セット、最後まできれいに動かせる重量」が正しい設定。</div>
-      </div>
-    </div>
-    </div>
-  </div>
-
-  <!-- パターンC -->
-  <div id="pat-machine" class="program-content">
-    <div style="padding:12px 16px 0;"><div class="pattern-header"><span class="pattern-desc">マシンのみの日・混雑日</span><span class="time-badge">45〜55分</span></div></div>
-    <div style="padding:0 16px 80px;">
-    <p class="section-title">メイン種目</p>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">チェストプレス（マシン）</span><span class="badge badge-chest">胸・三頭筋</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-warm"><td>1</td><td>20kg</td><td>15reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-warm"><td>2</td><td>45kg</td><td>5reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main row-top" onclick="toggleSet(this)"><td>3</td><td>70kg</td><td>6〜8reps</td><td><span class="tag tag-top">トップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>60kg</td><td>8〜10reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>5</td><td>60kg</td><td>8〜10reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：トップ後2〜3分／バックオフ間1〜2分　⭐トップ<b>70kg</b>×6〜8→<b>60kg</b>×8〜10×2（5kg刻み）。65kg×8を2回（11/20・11/27）達成して昇格。<span class="highlight">70kgで8回を2回出したら75kgへ</span>。🔥トップの前に45kg×5</p>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">ラットプルダウン（マシン）</span><span class="badge badge-back">広背筋</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-warm"><td>1</td><td>20kg</td><td>15reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main row-top" onclick="toggleSet(this)"><td>2</td><td>45kg</td><td>6〜8reps</td><td><span class="tag tag-top">トップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>40kg</td><td>10〜12reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>40kg</td><td>10〜12reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：トップ後2〜3分／バックオフ間1〜2分　⭐トップ<b>45kg</b>×6〜8→<b>40kg</b>×10〜12×2。<span class="highlight">このマシンは5kg刻み</span>。10/3は50kgで5回しか引けずフォームも崩れたため一段下げた。45kgで8回きれいに引けたのが2回そろったら50kgへ</p>
-    </div>
-
-    <p class="section-title">補助種目</p>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">ショルダープレス（マシン）</span><span class="badge badge-shoulder">肩・三頭筋</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-warm"><td>1</td><td>10kg</td><td>15reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-warm"><td>2</td><td>25kg</td><td>5reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main row-top" onclick="toggleSet(this)"><td>3</td><td>40kg</td><td>6〜8reps</td><td><span class="tag tag-top">トップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>35kg</td><td>8〜10reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>5</td><td>30kg</td><td>10〜12reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：トップ後2〜3分／バックオフ間1〜2分　⭐トップ<b>40kg</b>×6〜8→バックオフ<b>35kg</b>×8〜10→<b>30kg</b>×10〜12（5kg刻み）。11/25は40kg×5。🔥トップの前に25kg×5。<span class="highlight">40kgで8回を2回出したら45kgへ</span>。4回以下なら35kgに戻す</p>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">シーテッドロー（マシン）</span><span class="badge badge-back">広背筋・僧帽筋</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-warm"><td>1</td><td>20kg</td><td>15reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main row-top" onclick="toggleSet(this)"><td>2</td><td>45kg</td><td>6〜8reps</td><td><span class="tag tag-top">トップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>40kg</td><td>10〜12reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>40kg</td><td>10〜12reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：トップ後2〜3分／バックオフ間1〜2分　⭐トップ<b>45kg</b>×6〜8→<b>40kg</b>×10〜12×2（5kg刻み）。🆕<span class="highlight">この機種は胸当てがないローロータイプ</span>。上体を振ると背中に効かず腰に乗る。<b>上体はほぼ垂直のまま・膝は軽く曲げる・肘を体の後ろまで</b>。振らないと引けないなら重すぎ</p>
-    </div>
-
-    <div class="tip" style="margin:0 0 8px;">腰にほぼ負担がかかりません。腰の調子が悪い日に積極的に選んでOK。</div>
-    <button class="reset-btn" onclick="resetChecks(this)">↺ チェックをリセット</button>
-    <div class="rules-section">
-      <button class="rules-toggle" onclick="toggleRules(this)">進め方のルール・スケジュール</button>
-      <div class="rules-body">
-        <div style="height:8px;"></div>
-        <div class="rule-card"><p class="rule-title">重量の上げ方（2026-09改定）</p><p class="rule-body-text">
-          <b>トップセットが8回できたら次回+2.5kg</b>（マシンは+5kg）。バックオフの12回×3は待たない<br>
-          <b>最終セットは回数を決めず限界まで</b>。出た回数をそのまま記録する<br>
-          <span style="color:#c0392b;">※デッドリフトのみ例外。52kgで定着を優先</span>
-        </p></div>
-        <div class="tip">「全セット、最後まできれいに動かせる重量」が正しい設定。</div>
-      </div>
-    </div>
-    </div>
-  </div>
-
-  <!-- パターンD -->
-  <div id="pat-home" class="program-content">
-    <div style="padding:12px 16px 0;"><div class="pattern-header"><span class="pattern-desc">自宅・悪天候の日（押す・脚・体幹）</span><span class="time-badge">40〜50分</span></div></div>
-    <div style="padding:0 16px 80px;">
-    <p class="section-title">メイン種目</p>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">プッシュアップバー腕立て伏せ</span><span class="badge badge-chest">胸・三頭筋</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-warm"><td>1</td><td>膝つき</td><td>10reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>2</td><td>自重</td><td>15〜20reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>自重</td><td>15〜20reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>自重</td><td>15〜20reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：メインセット間 1〜2分　ベンチプレスの代替。余裕があれば足を椅子・ソファに乗せたデクライン形で負荷UP。手首を立てて胸を深く下ろす</p>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">ブルガリアンスクワット（自重）</span><span class="badge badge-leg">脚・臀部</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>1</td><td>自重</td><td>12〜15reps</td><td><span class="tag tag-main">メイン（片側）</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>2</td><td>自重</td><td>12〜15reps</td><td><span class="tag tag-main">メイン（片側）</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>自重</td><td>12〜15reps</td><td><span class="tag tag-main">メイン（片側）</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：メインセット間 1〜2分　後ろ足を椅子・ソファに。下ろし3秒のスローテンポで効かせる。前足カカト重心・上体は軽い前傾まで。腰に違和感が出たら即中止</p>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">グルートブリッジ</span><span class="badge badge-back">臀部・ハム</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>1</td><td>自重</td><td>15reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>2</td><td>自重</td><td>15reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>自重</td><td>15reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：メインセット間 1分　デッドリフトの代替（腰への負荷ほぼゼロ）。トップで2秒キープ、腰を反らせず「お尻で持ち上げる」。余裕が出たら片足ずつに進化</p>
-    </div>
-
-    <p class="section-title">補助種目</p>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">パイクプッシュアップ</span><span class="badge badge-shoulder">肩</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>1</td><td>自重</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>2</td><td>自重</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>自重</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：メインセット間 1〜2分　サイドレイズ/ショルダープレスの代替。お尻を高く上げ、頭を斜め前に下ろす</p>
-    </div>
-
-    <div class="card">
-      <div class="card-top">
-        <div class="card-header"><span class="card-name">アブローラー（膝コロ）</span><span class="badge badge-back">体幹</span></div>
-        <table class="set-table">
-          <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>1</td><td>自重</td><td>8〜10reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>2</td><td>自重</td><td>8〜10reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>自重</td><td>8〜10reps</td><td><span class="tag tag-main">メイン（余裕があれば）</span></td></tr>
-        </table>
-      </div>
-      <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
-      <p class="rest-note">休憩：メインセット間 1〜2分　⚠️ 必ず膝コロ・浅めから。腰が反った瞬間に終了。「お腹を丸めたまま」転がせる範囲だけ。立ちコロは当面禁止</p>
-    </div>
-
-    <button class="reset-btn" onclick="resetChecks(this)">↺ チェックをリセット</button>
-    <div class="rules-section">
-      <button class="rules-toggle" onclick="toggleRules(this)">進め方のルール</button>
-      <div class="rules-body">
-        <div style="height:8px;"></div>
-        <div class="rule-card"><p class="rule-title">自重の強度の上げ方</p>
-          <div style="margin-top:4px;">
-            <div class="step-row"><span class="step-num">1</span><span class="step-text">テンポを落とす（下ろし3秒）</span></div>
-            <div class="step-row"><span class="step-num">2</span><span class="step-text">可動域を深くする</span></div>
-            <div class="step-row"><span class="step-num">3</span><span class="step-text">レップ数を増やす</span></div>
-          </div>
-        </div>
-        <div class="rule-card"><p class="rule-title">背中の種目について</p><p class="rule-body-text">自宅器具では広背筋の代替が困難。自宅の日は「押す・脚・体幹の日」と割り切り、<span class="highlight">次のジムで背中を優先</span>する</p></div>
-        <div class="rule-card"><p class="rule-title">アブローラーの注意</p><p class="rule-body-text">腰痛歴がある人が最も事故りやすい器具。<span class="highlight">腰が反ったらその場で終了</span>。戻れるギリギリまで伸ばさず、浅めで回数を稼ぐ</p></div>
-        <div class="tip">記録するときは重量欄を空欄（または0）にすると「自重」として保存されます。</div>
-      </div>
-    </div>
-    </div>
-  </div>
-
   <!-- ========== 週6プラン：月｜脚 ========== -->
-  <div id="pat-mon" class="program-content">
+  <div id="pat-mon" class="program-content active">
     <div style="padding:12px 16px 0;"><div class="pattern-header"><span class="pattern-desc">脚（膝主導）＋肩の日</span><span class="time-badge">30〜35分</span></div></div>
     <div style="padding:0 16px 80px;">
     <div class="tip" style="margin:0 0 10px;">種目数が少ないぶん<span class="highlight">ウォームアップは省略しない</span>。</div>
@@ -860,14 +374,14 @@
           <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
           <tr class="row-warm"><td>1</td><td>20kg</td><td>15reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
           <tr class="row-warm"><td>2</td><td>40kg</td><td>5reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>55kg</td><td>10〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>55kg</td><td>10〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>5</td><td>55kg</td><td>10〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
+          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>57.5kg</td><td>10〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
+          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>57.5kg</td><td>10〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
+          <tr class="row-main" onclick="toggleSet(this)"><td>5</td><td>57.5kg</td><td>10〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
         </table>
       </div>
       <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
       <p class="rest-note">休憩：セット間 1〜2分</p>
-      <p class="goal-note">🎯 <b>55kgで12回×3を2回</b>そろえたら57.5kgへ（11/16に1回目✅、11/23は8・10・12回）<br>🔥<b>40kg×5のウォームアップを追加</b>：11/23は1セット目が一番少なく、後のセットほど回数が増えた＝体が温まりきる前に本番に入っていたサイン</p>
+      <p class="goal-note">🎯 55kg×12×3を2回（11/16・11/30）達成→<b>57.5kg</b>（12/7：11・12・11回）。<b>57.5kgで12回×3を2回</b>そろえたら60kgへ<br>🔥本番の前に<b>40kg×5</b></p>
       <button class="form-toggle" onclick="toggleAlt(this)">📋 フォームのポイント（11月 動画チェック済）</button>
       <div class="form-body">
         <div class="form-item"><div class="form-item-label">📹 前傾</div><div class="form-item-text"><b>前のめりが強め。</b>胸を張り、<b>お尻を後ろに引きながら真下に下りる</b>。バーは肩の後ろ（僧帽筋の上）に乗せる</div></div>
@@ -902,15 +416,15 @@
         <table class="set-table">
           <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
           <tr class="row-warm"><td>1</td><td>40kg</td><td>15reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-warm"><td>2</td><td>80kg</td><td>5reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main row-top" onclick="toggleSet(this)"><td>3</td><td>115kg</td><td>6〜8reps</td><td><span class="tag tag-top">トップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>105kg</td><td>10〜12reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>5</td><td>105kg</td><td>10〜12reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
+          <tr class="row-warm"><td>2</td><td>85kg</td><td>5reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
+          <tr class="row-main row-top" onclick="toggleSet(this)"><td>3</td><td>120kg</td><td>6〜8reps</td><td><span class="tag tag-top">トップ</span></td></tr>
+          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>110kg</td><td>10〜12reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
+          <tr class="row-main" onclick="toggleSet(this)"><td>5</td><td>110kg</td><td>10〜12reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
         </table>
       </div>
       <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
       <p class="rest-note">休憩：トップ後 2〜3分／バックオフ間 1〜2分</p>
-      <p class="goal-note">🎯 110kg×8を2回（11/16・11/23）達成→<b>トップ115kg</b>（最初は6回でOK）。<b>115kgで8回を2回</b>出したら120kgへ<br>🔁バックオフ100kg×12×2も2回そろったので<b>105kg</b>へ。🔥トップの前に<b>80kg×5</b></p>
+      <p class="goal-note">🎯 115kg×8を2回（11/30・12/7）達成→<b>トップ120kg</b>（最初は6回でOK）。<b>120kgで8回を2回</b>出したら125kgへ<br>🔁バックオフ105kg×12×2も2回そろったので<b>110kg</b>へ。🔥トップの前に<b>85kg×5</b></p>
       <button class="form-toggle" onclick="toggleAlt(this)">📋 フォームのポイント（11月 動画チェック済）</button>
       <div class="form-body">
         <div class="form-item"><div class="form-item-label">📹 足の位置</div><div class="form-item-text"><b>足が低め。</b>今より<b>靴半分〜1足分上</b>に置く。下ろしたときにお尻が浮かず、膝が窮屈になりにくい</div></div>
@@ -945,7 +459,7 @@
       </div>
       <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
       <p class="rest-note">休憩：セット間 1分</p>
-      <p class="goal-note">🎯 11/16に6kg×12×3→11/18から<b>7kg</b>（10回×3）。<b>7kgで12回×3を2回</b>（きれいな回だけ数える）そろえたら8kgへ（11/25：12・10・10回）</p>
+      <p class="goal-note">🎯 11/16に6kg×12×3→11/18から<b>7kg</b>（10回×3）。<b>7kgで12回×3を2回</b>（きれいな回だけ数える）そろえたら8kgへ（12/7：12・11・11回）<br>📝<b>パーシャル（途中までしか上がらない回）は数えない</b>。肩がすくんだ回で終了</p>
       <button class="form-toggle" onclick="toggleAlt(this)">📋 フォームと数え方（11月 動画チェック済）</button>
       <div class="form-body">
         <div class="form-item"><div class="form-item-label">📹 数え方</div><div class="form-item-text"><b>肩の高さまで反動なしで上がった回だけ</b>数える。届かない回・体を振った回は数えない。最後に上がる範囲で2〜3回続けてもよいが、記録には入れない（メモに「8回＋パーシャル3」）</div></div>
@@ -1007,7 +521,7 @@
       </div>
       <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
       <p class="rest-note">休憩：トップ後 2〜3分／バックオフ間 1〜2分</p>
-      <p class="goal-note">🎯 11/10に深く下ろして57.5kg×5回だったので、ルール通り<b>トップ55kg・バックオフ50kg</b>に下げた。<b>55kgで8回を2回</b>（深い回だけ）出したら57.5kgに戻し、57.5kgで8回を2回出したら60kgへ（11/17は55kg×6、11/24は×5）<br>🔥<b>40kg×5のウォームアップを追加</b>：バックオフ50kgで10回出ているのにトップが5〜6回＝トップの前の準備不足。<b>次回も55kgで5回以下なら、トップを52.5kgに下げる</b><br>🛡️ セーフティ＝<b>穴4</b>、ラック＝<b>穴7</b></p>
+      <p class="goal-note">🎯 <b>トップ55kg・バックオフ50kgのまま</b>。<b>12/8から「胸までしっかり降ろす」が基準</b>＝同じ6回でも前より中身が重いので、12/8（55kg×6、50kg×10・8）から数え直す。<b>55kgで8回を2回</b>出したら57.5kgへ。<b>55kgで5回以下が2回続いたら52.5kgに下げる</b><br>🔥トップの前に<b>40kg×5</b><br>🛡️ セーフティ＝<b>穴3</b>、ラック＝<b>穴7</b>（12/1〜）</p>
       <button class="form-toggle" onclick="toggleAlt(this)">📋 フォームと安全（11月 動画チェック済）</button>
       <div class="form-body">
         <div class="form-item"><div class="form-item-label">📹 深さ</div><div class="form-item-text">下ろす位置は<b>乳首のライン（みぞおちの少し上）</b>。軽く触れるか、触れる手前で止める。<b>胸で弾ませない</b>。深く下ろすと回数は一度落ちるが、それが本当の実力</div></div>
@@ -1043,7 +557,7 @@
       </div>
       <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
       <p class="rest-note">休憩：トップ後 2〜3分／バックオフ間 1〜2分</p>
-      <p class="goal-note">🎯 11/17に「左が弱い・22.5kgでも引ききれない」ため<b>トップ22.5kg・バックオフ20kg</b>に下げた。<b>左手から始め、右は左の回数に合わせる</b>。肘を腰まで引ききって<b>22.5kgで12回を2回</b>出したら25kgへ（11/24：22.5kg×10、バックオフ20kg×12×2＝バックオフ1回目✅）</p>
+      <p class="goal-note">🎯 11/17に「左が弱い・22.5kgでも引ききれない」ため<b>トップ22.5kg・バックオフ20kg</b>に下げた。<b>左手から始め、右は左の回数に合わせる</b>。肘を腰まで引ききって<b>22.5kgで12回を2回</b>出したら25kgへ（12/1・12/8：22.5kg×11。あと1回）<br>🔁バックオフ20kg×12×2はそろっているが、上げるとトップと同じ重さになるので<b>トップが25kgに上がるときに22.5kgへ</b></p>
       <button class="form-toggle" onclick="toggleAlt(this)">📋 フォームのポイント（11月 動画チェック済）</button>
       <div class="form-body">
         <div class="form-item"><div class="form-item-label">📹 頭と背中</div><div class="form-item-text"><b>頭が下がりすぎて背中が丸い</b>（後半の腕で特に目立つ）。視線を<b>1mほど前の床</b>に向け、胸を軽く張る</div></div>
@@ -1111,7 +625,7 @@
       </div>
       <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
       <p class="rest-note">休憩：トップ後 2〜3分／バックオフ間 1〜2分</p>
-      <p class="goal-note">🎯 40kgは11/25に5回。<b>40kgで8回を2回</b>出したら45kgへ。4回以下なら35kgに戻す<br>🔁<b>バックオフを35kg→30kgの2段に変更</b>（11/25に35kg×8・30kg×10と自分でやった形がちょうど良い）。35kgで10回を2回出したら、5セット目も35kgへ。🔥トップの前に<b>25kg×5</b></p>
+      <p class="goal-note">🎯 40kgは11/25に5回、12/2に6回。<b>40kgで8回を2回</b>出したら45kgへ。4回以下なら35kgに戻す<br>🔁<b>バックオフを35kg→30kgの2段に変更</b>（11/25に35kg×8・30kg×10と自分でやった形がちょうど良い）。35kgで10回を2回出したら、5セット目も35kgへ。🔥トップの前に<b>25kg×5</b></p>
       <button class="alt-toggle" onclick="toggleAlt(this)">⇄ 代替：ショルダープレスが使用中の場合</button>
       <div class="alt-body">
         <p class="alt-name">パイクプッシュアップ（自重）</p>
@@ -1138,7 +652,7 @@
       </div>
       <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
       <p class="rest-note">休憩：セット間 1分</p>
-      <p class="goal-note">🎯 11/16に6kg×12×3→11/18から<b>7kg</b>（10回×3）。<b>7kgで12回×3を2回</b>（きれいな回だけ数える）そろえたら8kgへ（11/25：12・10・10回）</p>
+      <p class="goal-note">🎯 11/16に6kg×12×3→11/18から<b>7kg</b>（10回×3）。<b>7kgで12回×3を2回</b>（きれいな回だけ数える）そろえたら8kgへ（12/7：12・11・11回）<br>📝<b>パーシャル（途中までしか上がらない回）は数えない</b>。肩がすくんだ回で終了</p>
       <button class="form-toggle" onclick="toggleAlt(this)">📋 フォームと数え方（11月 動画チェック済）</button>
       <div class="form-body">
         <div class="form-item"><div class="form-item-label">📹 数え方</div><div class="form-item-text"><b>肩の高さまで反動なしで上がった回だけ</b>数える。届かない回・体を振った回は数えない。最後に上がる範囲で2〜3回続けてもよいが、記録には入れない（メモに「8回＋パーシャル3」）</div></div>
@@ -1172,7 +686,7 @@
       </div>
       <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
       <p class="rest-note">休憩：1〜2分　⚠️記録するのは<b>補助の重り</b>（軽いほどキツい）</p>
-      <p class="goal-note">🎯 補助20kgで10回×2を2回（11/18・11/25）達成→<b>補助15kg</b>へ（最初は8回でOK）。<b>補助15kgで10回×2を2回</b>そろえたら補助10kgへ<br>✋<b>持ち手は狭い方（肩幅）</b>。狭い方に変えたばかりなら、補助20kgで10回×2を1回確認してから15kgへ（2つ同時に変えない）</p>
+      <p class="goal-note">🎯 補助20kgで10回×2を2回（11/18・11/25）達成→<b>補助15kg</b>へ（最初は8回でOK）。<b>補助15kgで10回×2を2回</b>そろえたら補助10kgへ<br>✋<b>持ち手は狭い方（肩幅）</b>。狭い方に変えたばかりなら、補助20kgで10回×2を1回確認してから15kgへ（2つ同時に変えない）<br>12/2：補助15kgで9・9回。<b>補助15kgのまま</b></p>
       <button class="form-toggle" onclick="toggleAlt(this)">📋 やり方と中止ライン</button>
       <div class="form-body">
         <div class="form-item"><div class="form-item-label">やり方</div><div class="form-item-text">チンディップと同じマシンの<b>ディップ用バー</b>。膝か足をパッドに乗せ、肩をすくめず上体を少し前に傾けて<b>2〜3秒で下ろす</b>→<b>上腕が床と平行</b>で止め、肘が伸びきる手前まで押す</div></div>
@@ -1311,15 +825,15 @@
           <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
           <tr class="row-warm"><td>1</td><td>20kg</td><td>8reps</td><td><span class="tag tag-warm">セットアップ確認</span></td></tr>
           <tr class="row-warm"><td>2</td><td>30kg</td><td>5reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-warm"><td>3</td><td>45kg</td><td>3reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>57.5kg</td><td>5reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>5</td><td>57.5kg</td><td>5reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>6</td><td>57.5kg</td><td>5reps</td><td><span class="tag tag-main">メイン</span></td></tr>
+          <tr class="row-warm"><td>3</td><td>50kg</td><td>2reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
+          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>60kg</td><td>5reps</td><td><span class="tag tag-main">メイン</span></td></tr>
+          <tr class="row-main" onclick="toggleSet(this)"><td>5</td><td>60kg</td><td>5reps</td><td><span class="tag tag-main">メイン</span></td></tr>
+          <tr class="row-main" onclick="toggleSet(this)"><td>6</td><td>60kg</td><td>5reps</td><td><span class="tag tag-main">メイン</span></td></tr>
         </table>
       </div>
       <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
       <p class="rest-note">休憩：メインセット間 2〜3分（短くしない）</p>
-      <p class="goal-note">📍 <b>スタート位置：パワーラックのセーフティを一番下の穴にセットし、その上にバーを置いて始める</b>（11/5〜。床からは使わない）<br>🎯 ランプ：45kg（10/29）→ 50kg（11/5）→ 52.5kg（11/12・5回×3）→ 55kg（11/19・11/26で2回✅）→ <b>57.5kg（今ここ。翌日の腰の感覚もOKなら継続）</b>→ 60kg。<b>各重さで5回×3を2回そろえてから次へ</b>。<b>この間はアプリの「次回+2.5kg」よりカードの表を優先</b>。57.5kgに戻ったら、5回×3で+2.5kg</p>
+      <p class="goal-note">📍 <b>スタート位置：パワーラックのセーフティを一番下の穴にセットし、その上にバーを置いて始める</b>（11/5〜。床からは使わない）<br>🎯 ランプ：45kg（10/29）→ 50kg（11/5）→ 52.5kg（11/12・5回×3）→ 55kg（11/19・11/26）→ 57.5kg（12/3・12/10で2回✅）→ <b>60kg（今ここ。12/10の翌日に腰が平気だった場合のみ。違和感があれば57.5kgをもう1週）</b>→ 62.5kg。<b>各重さで5回×3を2回そろえてから次へ</b>。<b>この間はアプリの「次回+2.5kg」よりカードの表を優先</b></p>
       <button class="form-toggle" onclick="toggleAlt(this)">📋 フォームと中止ライン（必読）</button>
       <div class="form-body">
         <div class="form-item"><div class="form-item-label">📹 高さ</div><div class="form-item-text">11/5の動画：床からだと一番下で<b>上半身がほぼ水平</b>になり、お尻が下がりきらない＝腰に負担が集まる形。ラック最下段からは<b>斜め45°</b>まで起こせていた。動く距離は数cm短いだけで、効く筋肉はほぼ同じ</div></div>
@@ -1355,14 +869,14 @@
         <table class="set-table">
           <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
           <tr class="row-warm"><td>1</td><td>3kg</td><td>10reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>2</td><td>12.5kg</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>12.5kg</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>12.5kg</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
+          <tr class="row-main" onclick="toggleSet(this)"><td>2</td><td>15kg</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
+          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>15kg</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
+          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>15kg</td><td>8〜12reps</td><td><span class="tag tag-main">メイン</span></td></tr>
         </table>
       </div>
       <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
       <p class="rest-note">休憩：セット間 1〜2分　重量は片手</p>
-      <p class="goal-note">🎯 11/19から<b>12.5kg</b>（8回×3でスタート）。<b>12.5kgで12回×3を2回</b>そろえたら15kgへ（11/26：9・11・11回。あと少し）<br>前足カカト重心・上体は軽い前傾まで。腰に違和感が出たら中止</p>
+      <p class="goal-note">🎯 12.5kg×12×3を2回（12/3・12/10）達成→<b>15kg</b>へ（最初は8回でOK）。<b>15kgで12回×3を2回</b>そろえたら17.5kgへ<br>前足カカト重心・上体は軽い前傾まで。腰に違和感が出たら中止</p>
       <button class="form-toggle" onclick="toggleAlt(this)">📋 フォームのポイント（11/5動画）</button>
       <div class="form-body">
         <div class="form-item"><div class="form-item-label">✅ 良い点</div><div class="form-item-text">深さ（前ももほぼ床と平行・後ろ膝が床すれすれ）、前脚のすねがほぼ垂直、足の置き幅、毎回立ち切る。<b>この4つはこのまま</b></div></div>
@@ -1423,14 +937,14 @@
           <tr><th>セット</th><th>重量</th><th>回数</th><th></th></tr>
           <tr class="row-warm"><td>1</td><td>20kg</td><td>15reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
           <tr class="row-warm"><td>2</td><td>45kg</td><td>5reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main row-top" onclick="toggleSet(this)"><td>3</td><td>70kg</td><td>6〜8reps</td><td><span class="tag tag-top">トップ</span></td></tr>
+          <tr class="row-main row-top" onclick="toggleSet(this)"><td>3</td><td>65kg</td><td>8〜10reps</td><td><span class="tag tag-top">トップ</span></td></tr>
           <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>60kg</td><td>8〜10reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
           <tr class="row-main" onclick="toggleSet(this)"><td>5</td><td>60kg</td><td>8〜10reps</td><td><span class="tag tag-main">バックオフ</span></td></tr>
         </table>
       </div>
       <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
       <p class="rest-note">休憩：トップ後 2〜3分／バックオフ間 1〜2分</p>
-      <p class="goal-note">🎯 65kg×8を2回（11/20・11/27）達成→<b>トップ70kg</b>（最初は6回でOK）。<b>70kgで8回を2回</b>出したら75kgへ<br>🔁バックオフ60kgは11/27に10回×2（1回目✅）。もう1回で65kgへ。🔥トップの前に<b>45kg×5</b></p>
+      <p class="goal-note">🎯 <b>トップを65kgに戻す</b>：70kgは12/4に4回・12/11に3回だが、直後の65kgでは8回出ている＝力が落ちたのではなく<b>65→70の一段がこのマシンでは大きすぎる</b>。<b>65kgで10回を2回</b>出してから70kgへ（アプリの昇格判定も10回に変更）<br>🔁バックオフ60kg×2（8〜10回）。🔥トップの前に<b>45kg×5</b></p>
       <button class="alt-toggle" onclick="toggleAlt(this)">⇄ 代替：チェストプレスが使用中の場合</button>
       <div class="alt-body">
         <p class="alt-name">ベンチプレス</p>
@@ -1463,7 +977,7 @@
       </div>
       <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
       <p class="rest-note">休憩：1〜2分　⚠️記録するのは<b>補助の重り</b>（軽いほどキツい）</p>
-      <p class="goal-note">🎯 <b>補助15kgで10回×2を2回</b>そろえたら補助10kgへ（20→15→10→5→0＝自力の懸垂）。11/20・11/27とも10回・8回で、2セット目があと2回</p>
+      <p class="goal-note">🎯 <b>補助15kgで10回×2を2回</b>そろえたら補助10kgへ（20→15→10→5→0＝自力の懸垂）。11/20〜12/11の4回とも10回・8回<br>⏱️<b>1セット目の後だけ休憩3分</b>（2セット目がいつも8回＝1セット目の疲れが抜けていないだけ）。肩がすくむ・腕が伸びきらなくなったらそこで終了</p>
       <button class="form-toggle" onclick="toggleAlt(this)">📋 フォームのポイント</button>
       <div class="form-body">
         <div class="form-item"><div class="form-item-label">グリップ</div><div class="form-item-text"><b>パラレル（手のひらが向き合う縦持ち）</b>。肘にやさしく、力も出る</div></div>
@@ -1495,14 +1009,14 @@
         <table class="set-table">
           <tr><th>セット</th><th>片側の重量</th><th>回数</th><th></th></tr>
           <tr class="row-warm"><td>1</td><td>10kg</td><td>15reps</td><td><span class="tag tag-warm">ウォームアップ</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>2</td><td>30kg</td><td>8〜10reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>30kg</td><td>8〜10reps</td><td><span class="tag tag-main">メイン</span></td></tr>
-          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>30kg</td><td>8〜10reps</td><td><span class="tag tag-main">メイン</span></td></tr>
+          <tr class="row-main" onclick="toggleSet(this)"><td>2</td><td>32.5kg</td><td>8〜10reps</td><td><span class="tag tag-main">メイン</span></td></tr>
+          <tr class="row-main" onclick="toggleSet(this)"><td>3</td><td>32.5kg</td><td>8〜10reps</td><td><span class="tag tag-main">メイン</span></td></tr>
+          <tr class="row-main" onclick="toggleSet(this)"><td>4</td><td>32.5kg</td><td>8〜10reps</td><td><span class="tag tag-main">メイン</span></td></tr>
         </table>
       </div>
       <div class="card-check-row" onclick="toggleExercise(this)"><div class="exercise-check"></div><span class="check-label">完了</span></div>
       <p class="rest-note">休憩：1〜2分　⚠️記録は<b>片側の重量</b>（片方に挿した分）</p>
-      <p class="goal-note">🎯 27.5kg×10×3を2回（11/13・11/27）達成→<b>片側30kg</b>へ（最初は8回でOK）。<b>30kgで10回×3を2回</b>そろえたら32.5kgへ。左右別々に動くので<b>弱い側に合わせる</b></p>
+      <p class="goal-note">🎯 30kg×10×3を2回（12/4・12/11）達成→<b>片側32.5kg</b>へ（最初は8回でOK）。<b>32.5kgで10回×3を2回</b>そろえたら35kgへ。左右別々に動くので<b>弱い側に合わせる</b></p>
       <button class="form-toggle" onclick="toggleAlt(this)">📋 フォームのポイント（11/20動画チェック）</button>
       <div class="form-body">
         <div class="form-item"><div class="form-item-label">✅ 良い点</div><div class="form-item-text">下のグリップ（手のひら向かい合わせ）で、肘が体の横を通って体の後ろまで引けている。上体の反動なし。このまま続ける</div></div>
@@ -1553,6 +1067,7 @@
       <div class="rules-body">
         <div style="height:8px;"></div>
         <div class="rule-card"><p class="rule-title">カードの見方</p><p class="rule-body-text"><b>🎯</b>＝次に重量を上げる条件。<b>条件は「2回」達成してから上げる</b>（直近3回のうち2回。1回目は同じ重さで確認。11/19〜）。<br>🔁<b>バックオフ</b>（トップの後の軽いセット）＝トップの約90%（器具の刻みで丸める）。<b>トップとは別に上げ下げする</b>：バックオフ2セットとも回数の上限に届くのが2回そろったら1段上げる／下限を割ったら1段下げる。トップが上がっても、バックオフはすぐには上げない。<br>🔥<b>ランプ</b>＝本番の前に、本番の約70%で5回を1セット。記録してOK（昇格の判定には影響しない）。<b>📋</b>＝フォームの注意（<b>📹</b>は動画チェックで見つかった点）。<b>⇄</b>＝器具が空いていないときの代替。</p></div>
+        <div class="rule-card"><p class="rule-title">どこでセットを止めるか（12/11〜）</p><p class="rule-body-text">トップ・バックオフは<b>「あと1〜2回できる」ところで止める</b>。その回数を記録し、昇格の判定にもそのまま使う（強くなれば同じ余裕で回数が増える）。<span class="highlight">バーベル種目（スクワット・ベンチ・デッドリフト）は潰れるまでやらない</span>。マシン・サイドレイズ・ローローの<b>最後の1セットだけ</b>、フォームが崩れる直前までOK。</p></div>
         <div class="rule-card"><p class="rule-title">回復の間隔</p><p class="rule-body-text">胸・背中：火・金（中2日）／脚：月・木（膝主導とヒンジで別系統）／肩：月・水／腰：木のみ／腹筋：土</p></div>
         <div class="rule-card"><p class="rule-title">行けない日があったら</p><p class="rule-body-text">その日は<span class="highlight">諦めて翌週へ持ち越さない</span>。週6なら1回抜けても影響は小さく済みます。</p></div>
         <div class="rule-card"><p class="rule-title">短時間でも削らないもの</p>
@@ -1563,7 +1078,7 @@
           </div>
         </div>
         <div class="rule-card"><p class="rule-title">器具が空いていないとき</p><p class="rule-body-text"><b>待つより「⇄ 代替」に切り替える。</b>他の曜日と種目が重なっても、この並びなら中2日以上空くので問題ありません。記録はプルダウンで実際にやった種目を選びます。</p></div>
-        <div class="rule-card"><p class="rule-title">週3プランに戻したくなったら</p><p class="rule-body-text">上のタブから<span class="highlight">A・B・C・Dを選ぶだけ</span>で戻せます。記録は同じ履歴に貯まります。</p></div>
+        <div class="rule-card"><p class="rule-title">記録の「自由」パターン（12/11〜）</p><p class="rule-body-text">日曜日や、メニューを変えた日は記録ページの<b>「自由」</b>で記録する。種目は「＋ 種目を追加」で好きに足す。履歴・グラフ・CSVには普通に残るが、<span class="highlight">昇格の判定には数えない</span>（条件が違うため）。<b>抜けた日の種目を取り返すのには使わない</b>（日曜は休むか、ウォーキングで週100分を稼ぐ日）。</p></div>
       </div>
     </div>
     </div>
@@ -1592,22 +1107,16 @@
     <div id="rest-timer-badge" onclick="cancelRestTimer()"></div>
 
     <p class="section-title">パターン</p>
-    <div class="pattern-select-row">
-      <button class="pattern-select-btn active" data-pat="A" onclick="selectPattern(this,'A')">A｜スミス</button>
-      <button class="pattern-select-btn" data-pat="B" onclick="selectPattern(this,'B')">B｜ダンベル</button>
-      <button class="pattern-select-btn" data-pat="C" onclick="selectPattern(this,'C')">C｜マシン</button>
-      <button class="pattern-select-btn" data-pat="D" onclick="selectPattern(this,'D')">D｜自宅</button>
-    </div>
     <div class="pattern-select-row pattern-select-row-2">
-      <span class="plan-tag-inline">週6</span>
-      <button class="pattern-select-btn" data-pat="月" onclick="selectPattern(this,'月')">月｜脚肩</button>
+      <button class="pattern-select-btn active" data-pat="月" onclick="selectPattern(this,'月')">月｜脚肩</button>
       <button class="pattern-select-btn" data-pat="火" onclick="selectPattern(this,'火')">火｜胸背</button>
       <button class="pattern-select-btn" data-pat="水" onclick="selectPattern(this,'水')">水｜肩</button>
       <button class="pattern-select-btn" data-pat="木" onclick="selectPattern(this,'木')">木｜後鎖</button>
       <button class="pattern-select-btn" data-pat="金" onclick="selectPattern(this,'金')">金｜胸背</button>
       <button class="pattern-select-btn" data-pat="土" onclick="selectPattern(this,'土')">土｜腹筋</button>
+      <button class="pattern-select-btn pat-free-btn" data-pat="自由" onclick="selectPattern(this,'自由')">自由</button>
     </div>
-    <input type="hidden" id="selected-pattern" value="A">
+    <input type="hidden" id="selected-pattern" value="月">
 
     <div class="record-title-row">
       <p class="section-title" style="margin:0;">種目の記録</p>
@@ -1932,31 +1441,35 @@
 // ===== データ =====
 // 表示用バージョン。iPhoneが古い版をキャッシュしていないか確認するための目印。
 // 「記録する」ページ最下部に表示される。更新のたびに日付を上げること。
-const APP_VERSION = '2026-12-04a';
+const APP_VERSION = '2026-12-11a';
 
 // パターン別デフォルト種目
 const EXERCISES = {
-  A: ['バーベルスクワット（パワーラック）','デッドリフト（バーベル）','ラットプルダウン','サイドレイズ'],
-  B: ['ベンチプレス','ダンベルローイング','レッグプレス（マシン）','サイドレイズ'],
-  C: ['チェストプレス（マシン）','ラットプルダウン（マシン）','ショルダープレス（マシン）','シーテッドロー（マシン）'],
-  D: ['プッシュアップバー腕立て伏せ','ブルガリアンスクワット（自重）','グルートブリッジ','パイクプッシュアップ','アブローラー（膝コロ）'],
+  // 週4パターン（A〜D）は12/11に削除（ジム変更で未使用・誤操作防止）。過去の記録の表示用ラベルだけ下に残す
   // 週6プラン（1回25〜35分・昼休みに収める用）
   月: ['バーベルスクワット（パワーラック）','レッグプレス（マシン）','サイドレイズ','ウォーキング（分）'],
   火: ['ベンチプレス','ダンベルローイング','ウォーキング（分）'],
   水: ['ショルダープレス（マシン）','サイドレイズ','アシストディップ','ウォーキング（分）'],
   木: ['デッドリフト（バーベル）','ブルガリアンスクワット','ウォーキング（分）'],
   金: ['チェストプレス（マシン）','アシストチンディップ','ローロー（プレートロード）','ウォーキング（分）'],
-  土: ['デッドバグ','アブローラー（膝コロ）','リバースクランチ','サイドプランク']
+  土: ['デッドバグ','アブローラー（膝コロ）','リバースクランチ','サイドプランク'],
+  // 自由：日曜・内容を変えた日。1種目から始めて「＋ 種目を追加」で足す。昇格判定には数えない
+  自由: ['ウォーキング（分）']
 };
+const FREE_PATTERN = '自由';
 
 // 履歴バッジ用のラベル・配色クラス
 const PAT_LABEL = { A:'パターンA', B:'パターンB', C:'パターンC', D:'パターンD',
-  月:'月｜脚肩', 火:'火｜胸背', 水:'水｜肩', 木:'木｜後鎖', 金:'金｜胸背', 土:'土｜腹筋' };
+  月:'月｜脚肩', 火:'火｜胸背', 水:'水｜肩', 木:'木｜後鎖', 金:'金｜胸背', 土:'土｜腹筋', 自由:'自由' };
 const PAT_CLASS = { A:'pat-a', B:'pat-b', C:'pat-c', D:'pat-d',
-  月:'pat-mon', 火:'pat-tue', 水:'pat-wed', 木:'pat-thu', 金:'pat-fri', 土:'pat-sat' };
-const ALL_PATTERNS = ['A','B','C','D','月','火','水','木','金','土'];
+  月:'pat-mon', 火:'pat-tue', 水:'pat-wed', 木:'pat-thu', 金:'pat-fri', 土:'pat-sat', 自由:'pat-free' };
+// 記録・編集で選べるパターン（A〜Dは過去の記録を編集するときだけ、その記録のパターンとして出す）
+const ALL_PATTERNS = ['月','火','水','木','金','土','自由'];
+// 曜日（Date.getDay：日=0）→ 記録ページで最初に選ぶパターン
+const WEEKDAY_PATTERN = ['自由','月','火','水','木','金','土'];
+const WEEKDAY_PAGE = ['mon','mon','tue','wed','thu','fri','sat'];
 // 記録パターン → プログラムページのID対応
-const PATTERN_TO_PAGE = { A:'smith', B:'dumbbell', C:'machine', D:'home',
+const PATTERN_TO_PAGE = {
   月:'mon', 火:'tue', 水:'wed', 木:'thu', 金:'fri', 土:'sat' };
 
 // 全種目リスト（代替含む）
@@ -2317,10 +1830,10 @@ function initRecordPage() {
   const today = todayStr();
   document.getElementById('record-date').value = today;
   document.getElementById('record-note').value = '';
-  document.querySelectorAll('.pattern-select-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.pattern-select-btn')[0].classList.add('active');
-  document.getElementById('selected-pattern').value = 'A';
-  renderExerciseInputs('A');
+  const pat = WEEKDAY_PATTERN[new Date().getDay()];
+  document.querySelectorAll('.pattern-select-btn').forEach(b => b.classList.toggle('active', b.dataset.pat === pat));
+  document.getElementById('selected-pattern').value = pat;
+  renderExerciseInputs(pat);
 }
 
 function getDrafts() {
@@ -2360,10 +1873,10 @@ function renderExercisesFromData(exercises, pattern) {
   const container = document.getElementById('exercise-records');
   container.innerHTML = '';
   exBlockCount = 0;
-  const defaultExs = EXERCISES[pattern] || EXERCISES.A;
+  const defaultExs = EXERCISES[pattern] || [];
   exercises.forEach((ex, i) => {
     const id = exBlockCount++;
-    const removable = i >= defaultExs.length;
+    const removable = pattern === FREE_PATTERN || i >= defaultExs.length;
     const div = document.createElement('div');
     div.innerHTML = makeExBlock(ex.name, id, removable);
     container.appendChild(div.firstElementChild);
@@ -2387,11 +1900,11 @@ function loadDraft() {
   const pattern = drafts.currentPattern;
   const patData = drafts.patterns[pattern];
   if (!patData || !patData.exercises) return false;
+  const patBtn = document.querySelector(`.pattern-select-btn[data-pat="${pattern}"]`);
+  if (!patBtn) return false;
   document.getElementById('record-date').value = todayStr();
   document.getElementById('record-note').value = patData.note || '';
   document.querySelectorAll('.pattern-select-btn').forEach(b => b.classList.remove('active'));
-  const patBtn = document.querySelector(`.pattern-select-btn[data-pat="${pattern}"]`)
-    || document.querySelector('.pattern-select-btn');
   patBtn.classList.add('active');
   document.getElementById('selected-pattern').value = pattern;
   renderExercisesFromData(patData.exercises, pattern);
@@ -2443,10 +1956,10 @@ function makeExBlock(name, blockId, removable) {
 function renderExerciseInputs(pattern) {
   const container = document.getElementById('exercise-records');
   exBlockCount = 0;
-  const exercises = EXERCISES[pattern];
+  const exercises = EXERCISES[pattern] || [];
   container.innerHTML = exercises.map((ex, i) => {
     const id = exBlockCount++;
-    return makeExBlock(ex, id, false);
+    return makeExBlock(ex, id, pattern === FREE_PATTERN);
   }).join('');
   updateAllPrevRecords();
 }
@@ -2599,7 +2112,7 @@ const PROMOTION_RULES = {
   'ブルガリアンスクワット': { reps: 12, inc: 2.5 },
   'ダンベルデッドリフト': { reps: 15, inc: 1 },
   'レッグプレス（マシン）': { top: true, reps: 12, inc: 5 },
-  'チェストプレス（マシン）': { top: true, reps: 12, inc: 5 },
+  'チェストプレス（マシン）': { top: true, topReps: 10, reps: 12, inc: 5 }, // 12/11：65→70の一段が大きく70kgで3〜4回だったため、トップ10回で昇格
   'ショルダープレス（マシン）': { top: true, reps: 10, inc: 5 },
   'シーテッドロー（マシン）': { top: true, reps: 10, inc: 5 },
   // アシストチンディップは「補助の重り」を記録する。軽いほどキツいので、昇格＝重量を減らす
@@ -2663,6 +2176,7 @@ const PROMOTION_CONFIRM_WINDOW = 3; // 直近何回の記録から数えるか
 function getRecentSessions(name, n) {
   const out = [];
   for (const r of getRecords()) { // 日付降順
+    if (r.pattern === FREE_PATTERN) continue; // 自由パターンは条件が違うので昇格判定に数えない
     const ex = r.exercises.find(e => e.name === name);
     if (ex) { out.push({ date: r.date, sets: ex.sets }); if (out.length >= n) break; }
   }
@@ -3056,7 +2570,7 @@ async function saveRecord() {
   if (exerciseData.length === 0) { alert('少なくとも1種目を入力してください'); return; }
 
   const dateStr = `${date.slice(0,4)}年${parseInt(date.slice(5,7))}月${parseInt(date.slice(8,10))}日`;
-  if (!confirm(`${dateStr}（${pattern}パターン）の記録として保存します。よろしいですか？`)) return;
+  if (!confirm(`${dateStr}（${pattern === FREE_PATTERN ? '自由' : pattern + 'パターン'}）の記録として保存します。よろしいですか？`)) return;
 
   // 当日と違う日付なら2段階目の確認（入力ミス・日付変更忘れ防止）
   const today = todayStr();
@@ -3094,7 +2608,7 @@ async function saveRecord() {
   records.sort((a,b) => b.date.localeCompare(a.date));
   saveRecords(records, existingIdx >= 0 ? '保存（同じ日に追記/上書き）' : '保存');
   localStorage.removeItem('training_draft');
-  const promos = checkPromotions(exerciseData);
+  const promos = pattern === FREE_PATTERN ? [] : checkPromotions(exerciseData);
   alert('記録を保存しました！' + (promos.length ? '\n\n' + promos.join('\n\n') : ''));
   initRecordPage();
 }
@@ -3159,7 +2673,8 @@ function showEditForm(btn, date) {
   const r = records.find(x => x.date === date);
   if (!r) return;
   const detail = btn.closest('.history-detail');
-  const patBtns = ALL_PATTERNS.map(p =>
+  const patList = (!r.pattern || ALL_PATTERNS.includes(r.pattern)) ? ALL_PATTERNS : [r.pattern, ...ALL_PATTERNS];
+  const patBtns = patList.map(p =>
     `<button class="edit-pat-btn${r.pattern === p ? ' active' : ''}" onclick="this.closest('.edit-pat-row').querySelectorAll('.edit-pat-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">${p}</button>`
   ).join('');
   const exBlocks = r.exercises.map((e, ei) => {
@@ -3244,7 +2759,7 @@ function saveEditRecord(btn, origDate) {
   const newDate = form.querySelector('.edit-date-input').value;
   if (!newDate) { alert('日付を入力してください'); return; }
   const patBtn = form.querySelector('.edit-pat-btn.active');
-  const pattern = patBtn ? patBtn.textContent.trim() : 'A';
+  const pattern = patBtn ? patBtn.textContent.trim() : FREE_PATTERN;
   const note = form.querySelector('.edit-note').value;
   const exercises = [];
   form.querySelectorAll('.edit-ex-block').forEach(block => {
@@ -3537,6 +3052,9 @@ function parseCSVLine(line) {
 
 // ===== 初期化 =====
 document.addEventListener('DOMContentLoaded', () => {
+  const todayPage = WEEKDAY_PAGE[new Date().getDay()];
+  const todayBtn = document.querySelector(`.pat-btn[data-pat="${todayPage}"]`);
+  if (todayBtn) showPattern(todayPage, todayBtn);
   initRecordPage();
   updateModeButton();
   const vEl = document.getElementById('app-version');
