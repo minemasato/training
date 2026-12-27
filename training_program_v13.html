@@ -298,18 +298,30 @@
   .analysis-section { background: white; border-radius: 12px; padding: 14px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
   .analysis-section-title { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 12px; }
 
-  .ex-progress-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f5f5f5; }
-  .ex-progress-row:last-child { border-bottom: none; }
-  .ex-progress-name { font-size: 13px; color: #333; flex: 0 0 120px; }
-  .ex-progress-bar-wrap { flex: 1; background: #f0f0f0; border-radius: 4px; height: 6px; overflow: hidden; }
-  .ex-progress-bar { height: 100%; border-radius: 4px; background: #1D9E75; }
-  .ex-progress-val { font-size: 12px; color: #555; flex: 0 0 60px; text-align: right; font-weight: 500; }
-
-  .freq-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
-  .freq-label { font-size: 12px; color: #666; flex: 0 0 80px; }
-  .freq-dots { display: flex; gap: 4px; flex-wrap: wrap; }
-  .freq-dot { width: 10px; height: 10px; border-radius: 50%; background: #c0392b; }
-  .freq-dot.rest { background: #e8e8e8; }
+  .metric-unit { font-size: 13px; font-weight: 400; color: #999; margin-left: 2px; }
+  .ana-lead { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; }
+  .ana-sub { font-size: 12px; font-weight: 600; color: #555; margin: 12px 0 4px; }
+  .ana-note { font-size: 11px; color: #888; margin-top: 8px; }
+  .ana-table td.ana-ok { color: #1D9E75; font-weight: 600; }
+  .plan-row { display: flex; gap: 10px; padding: 9px 10px; border-left: 3px solid #e5e5e5; margin-bottom: 6px; font-size: 12.5px; line-height: 1.6; color: #555; }
+  .plan-row.done { opacity: 0.6; border-left-color: #1D9E75; }
+  .plan-row.now { background: #fdf3f2; border-left-color: #c0392b; border-radius: 0 8px 8px 0; }
+  .plan-when { flex: 0 0 58px; font-weight: 600; color: #333; }
+  .st-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid #f3f3f3; }
+  .st-row:last-child { border-bottom: none; }
+  .st-main { min-width: 0; }
+  .st-name { font-size: 13px; font-weight: 600; color: #333; }
+  .st-last { font-size: 11.5px; color: #888; margin-top: 2px; }
+  .st-side { text-align: right; flex-shrink: 0; }
+  .st-next { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+  .st-tag { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 8px; }
+  .st-up { background: #d1fae5; color: #065f46; }
+  .st-near { background: #dbeafe; color: #1d4ed8; }
+  .st-keep { background: #f1f1ee; color: #666; }
+  .st-down { background: #fef3c7; color: #92400e; }
+  .ana-fold { background: white; border-radius: 12px; padding: 0 14px; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .ana-fold summary { font-size: 13px; font-weight: 600; color: #1a1a1a; padding: 13px 0; cursor: pointer; }
+  .ana-fold[open] { padding-bottom: 14px; }
 
   /* CSV出力ボタン */
   .csv-btn { background: #1D9E75; color: white; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
@@ -1160,282 +1172,51 @@
   <div class="analysis-page">
     <div class="analysis-header">
       <h2>分析</h2>
-      <p>記録したデータをもとに成長を確認</p>
+      <p>体の変化・これからの予定・種目ごとの調子</p>
     </div>
 
-    <!-- ジム移行 2026-10-03 -->
-    <div class="analysis-section" style="background:white;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
-      <div class="analysis-section-title">🆕 ジム移行（2026-10-03 ECOFIT24へ）</div>
+    <!-- 体組成（BODY_LOG から自動表示） -->
+    <div id="analysis-body"></div>
 
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">⏳ 今は「基準の測り直し期間」（2〜3週間）</p>
-        <p class="rule-body-text">
-          マシンが変われば同じ表示重量でも負荷が違います。<span class="highlight">数字が下がっても力が落ちたわけではありません</span>。<br>
-          さらに9/26〜10/2は体調不良で約1週間休んでいるので、<b>10/3の数字を新しい基準にしないこと</b>。<br>
-          <b>10/5の週は「再開＋慣らし」の週</b>として、重量を追わずフォームと感触の確認に使う
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">✅ そのまま使える／要再設定</p>
-        <p class="rule-body-text">
-          <b>そのまま使える</b>：ダンベル種目（ダンベルローイング26/22kg・ブルガリアン10kg・サイドレイズ）。1〜50kg完備で同じ重量が使える<br>
-          <b>要再設定</b>：マシン全般（チェストプレス・シーテッドロー・ショルダープレス・レッグプレス・ラットプル）とバーベル種目。各カードに暫定値を入れてある
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">🔢 新ジムの刻み幅（設定できない数字に注意）</p>
-        <p class="rule-body-text">
-          <b>ラットプル／シーテッドロー（複合機）</b>：<span class="highlight">5kg刻み</span> → 40・45・50・55…<br>
-          <b>ショルダープレス</b>：<span class="highlight">5kg刻み</span> → 30・35・40…<br>
-          <b>ダンベル</b>：10kgまで細かく、<span class="highlight">10kg以降は2.5kg刻み</span> → 10・12.5・15・17.5・20・22.5・25…<br>
-          ※旧ジムで使っていた<b>22kg・24kg・26kgは存在しない</b>ため、22.5／25kgに置き換え済み<br>
-          <b>5kgは今の重量帯で約10%の跳ね上がり。</b>重量で刻めないぶん<span class="highlight">回数で橋渡し</span>する：<br>
-          　45kg×6回 → 7回 → 8回 →（ここで初めて）50kg×6回<br>
-          <b>同じ重量で回数が増えていれば前進</b>。重量が動かない＝停滞ではない
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">🔄 デッドリフトを「床引き」に戻す（10/23〜）</p>
-        <p class="rule-body-text">
-          10/3に「床引きはかなり腰にくる」と記録 → 膝下からの<b>ラックプル</b>に退避し、10/22に<b>57.5kg×8×3</b>まで回復。腰の違和感の報告もなし。<br>
-          → ここで<span class="highlight">本人希望により床引きへ復帰</span>。ただし<b>同じ重量のまま床に下ろさない</b>。床引きは可動域が増えるぶん別種目として作り直す。<br>
-          → <b>45 → 50 → 55 → 57.5kg</b> の4週間ランプ。各週とも<b>5回×3セット</b>（10回はやらない）。<br>
-          → <b>トラップバー（ヘックスバー）があれば、そちらを床引きの本命にする。</b>荷重が体の真横に来るため、同じ床の高さでも腰への曲げモーメントが小さい。1月に47kgで負傷した履歴があるので、あるなら迷わずそちら。<br>
-          → 中止ライン：1回目から背中が丸まる／翌日の張りが48時間以上。どちらかが出たらラックプルに戻す。<br>
-          → <b>11/5更新：スタートを「パワーラック最下段のセーフティの上」に変更。</b>床からとラック最下段からを動画で比べたところ、床からは一番下で上半身がほぼ水平になりお尻が下がりきらない（体の硬さ・手足の長さで、今の体には床が少し低すぎる）。最下段からは斜め45°まで起こせた。ランプの重量（50→55→57.5kg・5回×3）はそのまま続ける。
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">🏋️ スクワットはフリーウェイトへ</p>
-        <p class="rule-body-text">
-          「支えがなくてグラグラする」＝<b>正常</b>。フリーのスクワットは支える筋肉を自分で使うぶん、スミスより扱える重量が1〜2割下がります。<br>
-          <span class="highlight">旧ジムのスミス59.5kg ≒ 今の50kg前後</span>。力が落ちたのではなく、種目が変わっただけ<br>
-          2〜3週間は50kg据え置きでフォーム習得に使う。⚠️セーフティバーは毎回必ず設置
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">⬇️ サイドレイズは8kgに戻す</p>
-        <p class="rule-body-text">
-          本人メモ：<span class="highlight">「9kgでしっかり上がるのは4〜5回。7回目からは半分しか上がらない。7kgなら10回上がる」</span><br>
-          → 9kgは重すぎ。<b>8kgで10〜12回をきれいに3セット</b>揃ってから9kgへ。フォームが崩れた回数は効果になりません
-        </p>
-      </div>
-
-      <div class="tip" style="margin-top:8px;">無人ジムなので補助者がいません。ベンチ・スクワットは<b>毎回セーフティを設定</b>してから始めてください。</div>
+    <!-- これからの予定（手書き。方針が変わったら更新） -->
+    <div class="analysis-section">
+      <div class="analysis-section-title">🗓️ これからの予定</div>
+      <div class="plan-row done"><span class="plan-when">〜12月</span><span class="plan-what"><b>減量</b>（1,800kcal）<br>InBodyの目標15〜16%に入ったので、ここで終了</span></div>
+      <div class="plan-row now"><span class="plan-when">1/5〜<br>約3週間</span><span class="plan-what"><b>食事を維持量まで戻す</b><br>1週ごとに 1,900 → 2,000 → 2,100kcal。体重が増え続けない量を探す</span></div>
+      <div class="plan-row"><span class="plan-when">〜4月</span><span class="plan-what"><b>筋肉を増やす</b>（維持量＋200kcal）<br>体重は月＋0.5kgほど。腕の種目と、重りを使う腹筋を足す</span></div>
+      <div class="plan-row"><span class="plan-when">5〜6月</span><span class="plan-what"><b>もう一度絞る</b>（6〜8週間）<br>増やした筋肉を残して、腹筋の見える体へ</span></div>
+      <div class="tip" style="margin-top:10px;"><b>毎日守ること</b>：タンパク質130g以上・3食。摂取は1,800kcalより下げない</div>
     </div>
 
-    <!-- 9ヶ月の総括 2026-09-03 -->
-    <div class="analysis-section" style="background:white;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
-      <div class="analysis-section-title">📈 9ヶ月の総括（2025-12 〜 2026-09／102日分）</div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">🏆 到達点</p>
-        <p class="rule-body-text">
-          スクワット 37→<span class="highlight">52kg</span>（+41%）／デッドリフト 37→<span class="highlight">52kg</span><br>
-          ベンチ 45→<span class="highlight">55kg</span>／シーテッドロー 40→<span class="highlight">55kg</span><br>
-          ダンベルロー 16→22kg／ブルガリアン 3→8kg／<span class="highlight">サイドレイズ 5→9kg（+80%）</span><br>
-          月間ボリュームは1月比<span class="highlight">2.05倍</span>（38,184→78,266kg）<br>
-          <b>→ 体重を63.9→60.8kgと落としながら全種目が伸長。減量中の筋力向上は上出来</b>
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">🎖️ デッドリフトが負傷重量を超えた</p>
-        <p class="rule-body-text">
-          2026-01-03に<span class="highlight">47kg×14</span>で腰を負傷 → 17kgまで落として再構築 →<br>
-          2026-09-03に<span class="highlight">52kg×8</span>を痛みの記録なしで達成（負傷ラインを+5kg超え）
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">🔍 伸びが「遅い」と感じる理由の分析</p>
-        <p class="rule-body-text">
-          ペースは ベンチ<span class="highlight">+1.23kg/月</span>・スクワット<span class="highlight">+1.83kg/月</span>。中級者としては標準〜良好で、遅くはありません。<br>
-          ① 12月時点で既に初心者ではなかった（初心者特有の急上昇は通過済み）<br>
-          ② <span class="highlight">全期間カロリー赤字</span>。筋肥大に不利な条件で伸ばしている<br>
-          ③ 1月の負傷でデッドリフトを数ヶ月リハビリに充てた<br>
-          <b>→ YouTubeの「3ヶ月で激変」は増量中の初心者。比較対象が違う</b>
-        </p>
-      </div>
-
-      <div class="tip" style="margin-top:8px;">体脂肪13%に到達したあと増量期に切り替えると、そこが最も数字が伸びる局面になります。今はその土台を守る期間。</div>
-    </div>
-
-    <!-- トレーナー分析 2026-08-18 -->
-    <div class="analysis-section" style="background:white;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
-      <div class="analysis-section-title">📋 トレーナー分析（2026-08-18）</div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">✅ 全種目が大きく伸びた（筋肉維持の証拠）</p>
-        <p class="rule-body-text">
-          <span class="highlight">スミススクワット 47kg×12×3</span>（8/16達成）<br>
-          <span class="highlight">レッグプレス 81kg×12×3</span>（67.5→驚異の+13kg）<br>
-          <span class="highlight">シーテッドロー 55kg</span>（45→+10kg）<br>
-          <span class="highlight">ショルダープレス 30kg</span>／<span class="highlight">ダンベルローイング 20kg</span><br>
-          <span class="highlight">ラットプルダウン 45kg</span>／<span class="highlight">サイドレイズ 8kg</span>（7kg停滞を脱出）<br>
-          <b>→ これだけ筋力が伸びる＝筋肉は落ちていない。体組成計の筋肉量減は水分差</b>
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">⚠️ デッドリフト47kg＝負傷重量に到達</p>
-        <p class="rule-body-text">
-          8/10・8/16で<span class="highlight">47kg×10,10</span>。1月に痛めた重量だが痛みなく扱えている。<br>
-          <b>ここで完全に定着させる</b>のが最優先。48kg以降は1kg刻みで慎重に
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">🔧 ベンチプレスだけ3セット目が課題</p>
-        <p class="rule-body-text">
-          52.5kgで1・2セット目は10reps安定、3セット目が6→8と改善中（あと一歩）。<br>
-          <span class="highlight">3セット目前だけ休憩を2〜3分に延長</span>／レストポーズで10repを狙う。トレ前の糖質も有効
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">📌 課題は「脂肪が止まったこと」（食事で対応）</p>
-        <p class="rule-body-text">
-          筋トレは満点。一方、体脂肪率は7/23以降 <span class="highlight">16.9→17.2%</span> と停滞。<br>
-          カロリーを戻した影響。<b>もう一度モデレートな減量（1,800kcal）に戻す</b>（下記ロードマップ）
-        </p>
-      </div>
-
-      <div class="tip" style="margin-top:8px;">次回分析は9月中旬。ベンチ3セット目の改善・デッドリフト47kgの定着・体脂肪率が動いたかを確認予定。</div>
-    </div>
-
-    <!-- 腹筋を割るロードマップ 2026-11-12更新 -->
-    <div class="analysis-section" style="background:white;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
-      <div class="analysis-section-title">🎯 腹筋ロードマップ（体組成 2026-11-12更新）</div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">🎉 11/12 TANITA：目標の13%に到達</p>
-        <p class="rule-body-text">
-          9月の予想は15〜16% → 実測 <span class="highlight">13.0%</span>。2ヶ月で<b>脂肪-2.1kg・筋肉+0.4kg</b>＝減量として理想の形<br>
-          減った脂肪の6割以上が<b>体幹部（お腹）</b>：5.4→<span class="highlight">4.1kg</span>（評価 -1→<b>-2</b>）。内臓脂肪 8→<b>7</b><br>
-          脚部筋肉量点数 <b>101</b>（同年代の平均より上）<br>
-          ⚠️ただし前日のInBody（16.9%）を換算すると約14.3%。<b>本当の値は13〜14%台</b>と見て、<span class="highlight">12月のTANITAでもう一度確認してから判断</span>する
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">📈 TANITAの推移（本命）</p>
-        <table class="set-table" style="font-size:12px;">
-          <tr><th>日付</th><th>体重</th><th>体脂肪率</th><th>脂肪量</th><th>筋肉量</th><th>内臓脂肪</th><th>体幹脂肪</th></tr>
-          <tr><td>6/19</td><td>63.9</td><td>17.6%</td><td>11.2</td><td>50.0</td><td>9</td><td>―</td></tr>
-          <tr><td>7/23</td><td>61.4</td><td>16.9%</td><td>10.4</td><td>48.3</td><td>9</td><td>5.8</td></tr>
-          <tr><td>8/18</td><td>60.8</td><td>17.2%</td><td>10.5</td><td>47.7</td><td>9</td><td>6.1</td></tr>
-          <tr><td>9/17</td><td>60.6</td><td>16.2%</td><td>9.8</td><td>48.2</td><td>8</td><td>5.4</td></tr>
-          <tr><td><b>11/12</b></td><td><b>59.0</b></td><td><b>13.0%</b></td><td><b>7.7</b></td><td><b>48.6</b></td><td><b>7</b></td><td><b>4.1</b></td></tr>
-        </table>
-        <p class="rule-body-text" style="margin-top:6px;">
-          <b>→ 6月から5ヶ月で体脂肪率 -4.6ポイント・脂肪 -3.5kg</b>。10月は台湾旅行で測定なし。11/12は13:33（いつもの13時台）
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">📈 InBodyの推移（補助）</p>
-        <table class="set-table" style="font-size:12px;">
-          <tr><th>日付</th><th>体重</th><th>体脂肪率</th><th>脂肪量</th><th>骨格筋量</th><th>骨格筋指数</th></tr>
-          <tr><td>10/3</td><td>60.0</td><td>18.8%</td><td>11.3</td><td>27.0</td><td>7.5</td></tr>
-          <tr><td>10/23</td><td>58.7</td><td>17.4%</td><td>10.2</td><td>27.0</td><td>7.3</td></tr>
-          <tr><td>11/11</td><td>59.7</td><td>16.9%</td><td>10.1</td><td>27.6</td><td>7.4</td></tr>
-          <tr><td>11/15</td><td>58.4</td><td>16.9%</td><td>9.8</td><td>27.0</td><td>7.4</td></tr>
-          <tr><td><b>11/22</b></td><td><b>57.7</b></td><td><b>17.2%</b></td><td><b>10.0</b></td><td><b>26.6</b></td><td><b>7.3</b></td></tr>
-        </table>
-        <p class="rule-body-text" style="margin-top:6px;">
-          10/3は夜の測定（参考値）。11/11はトレ前にプロテイン・バナナ・クレアチンを摂った後で、体水分+0.8・骨格筋+0.6が<b>11/15にそっくり戻った＝水分だった</b>（筋肉が落ちたわけではない）<br>
-          <b>条件が近い10/23→11/15で比べる</b>：3週間で<span class="highlight">脂肪-0.4kg・骨格筋±0</span>（骨格筋指数7.3→7.4）＝筋肉を残して脂肪だけ減っている<br>
-          11/15：体幹部の脂肪 <b>4.5kg</b>（-0.2）／内臓脂肪 <b>3</b>（-1）／ウエストヒップ比0.79（赤表示は「低い側」＝お腹が細いという意味）<br>
-          📏 今後は<b>朝・何も口にする前</b>（11/15と同じ条件）で測る<br>
-          <b>11/22</b>（朝6時台・2回測定、2回目は57.6／26.5／9.9／17.3%でほぼ同じ）：骨格筋-0.4は<b>体水分-0.6Lとセット</b>＝水分が抜けた分（InBodyは水分から筋肉量を計算する）。体重-0.7なのに脂肪+0.2も、水分が抜けた日のパターン。<span class="highlight">2週間後に同じ条件で測り、体水分と骨格筋が戻るか確認</span>
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">🔍 何が効いたか</p>
-        <p class="rule-body-text">
-          ① <b>1,800〜1,900kcal・タンパク質130〜140g</b>を守り続けた<br>
-          ② <b>減った脂肪の大半が体幹部（お腹）</b>。狙った場所から落ちている<br>
-          ③ 筋トレの重量を落とさなかったので、減量中でも筋肉が減らなかった<br>
-          ④ 昼の早歩きで、内臓脂肪も2回続けて下がった
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">🏁 ゴールと進め方（11/22決定）</p>
-        <p class="rule-body-text">
-          <b>最終ゴール＝しょうごさんの動画（体脂肪率12%への最短ルート5STEP）の「12%」の見た目</b>：腹筋が上から下まで見える・脇腹が締まる・筋肉は大きすぎない細めの体。腹筋のブロックに厚みがある。写真の%は動画ごとの目分量（別の動画では同じ見た目が「10%」）なので、<span class="highlight">数字ではなく見た目で判断</span>する<br>
-          見た目は<b>脂肪の少なさ×筋肉の量</b>で決まる。骨格筋指数7.3（標準の下限近く）のまま削り続けると「締まった」より「やせた」になるので、<b>3段階</b>で進める<br>
-          <b>① 今の減量を仕上げる（〜12月のTANITA）</b>：TANITAで<b>12%前後</b>（InBodyなら15〜16%）。食事は今のまま・これ以上削らない。体重の目安57kg前後<br>
-          <b>② 筋肉を増やす（1月〜4月ごろ）</b>：+200kcalの控えめな増量。重量を伸ばし、<b>腹筋種目にも重さをかけて腹筋に厚みを付ける</b>（アブローラーの距離を伸ばす・ケーブルクランチ等を追加）。胸・肩もベンチとショルダープレスで伸ばす。体重+1.5〜2kg<br>
-          <b>③ もう一度絞る（5〜6月ごろ・6〜8週）</b>：筋肉が増えた体で絞って、ゴール写真の見た目へ<br>
-          ⚖️ 体脂肪率は<b>TANITAとInBodyで約4ポイント違う</b>（11/12 TANITA 13.0%・11/15 InBody 16.9%）。混ぜずに1つのものさしで追う
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">⚖️ 測定は2系列。絶対に混ぜない</p>
-        <p class="rule-body-text">
-          機種が違えば計算式が違うため、数値は数%ずれる。<span class="highlight">どちらが正しいかではなく、同じ機種の中で流れを見る</span>。<br>
-          <b>① TANITA（前のジム）＝本命</b>：6/19からの系列。月1回・測定日固定。13時台に測る<br>
-          <b>② InBody（新ジム）＝補助</b>：いつでも測れる。別グラフとして独立させる<br>
-          <b>InBodyでの目標 ≒ 15%</b>（TANITAの12〜13%に相当。実測の差+2.6ポイントから換算）<br>
-          ※InBodyは<b>朝イチ・トレ前・食事前・トイレ後</b>で測る。10/3の夜の測定（18.8%）は条件が悪いため基準にしない
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">🗓️ これからの流れ</p>
-        <p class="rule-body-text">
-          <s style="color:#999;">11月の測定日：TANITA＝本命の判定（予想15〜16%）</s> → <b>11/12に13.0%で到達</b> ✅<br>
-          <b>毎週</b>：毎朝体重を測り<b>1週間の平均</b>で見る。目安は<b>週-0.2〜0.3kg</b>。<span class="highlight">平均が週0.5kg以上減ったら炭水化物+100kcal</span>（ごはん約60g）<br>
-          <b>12月の測定日</b>：TANITAで<b>12%前後</b>なら①完了。写真を撮ってゴール写真と並べ、今の位置を確認<br>
-          <b>①完了後</b>：2週間だけ維持カロリー（約2,100kcal）で減量疲れを抜く → ②の増量へ<br>
-          🛑 <b>12%前でも減量を終えるサイン</b>：重量が2週続けて落ちる／InBodyの骨格筋が2回続けて下がる（体水分も下がっていれば水分の可能性大）／疲れが抜けない・眠りが浅い<br>
-          📸 <b>写真は月1回</b>：正面（腕は体の横で軽く力を入れる・上半身裸）＋真横。同じ場所・同じ照明・朝の食事前<br>
-          ※InBodyは毎回<b>同じ条件</b>（朝・何も口にする前、またはトレ前に同じ物を摂ってから）で測る。クレアチンの水分は11月上旬で溜まりきったので、以降の体重は素直に読める
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">🍽️ 食事（変更なし）</p>
-        <p class="rule-body-text">
-          摂取目標 <span class="highlight">1,800kcal/日</span>（基礎代謝1,380・消費≈2,140に対し約340の赤字）<br>
-          内臓脂肪対策：夜の糖質を控える・会食の総量管理・移動を早歩きに（ようやく効き始めたので継続）
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">⚖️ PFCバランス（食事プランv6の実測・週平均1,828kcal）</p>
-        <p class="rule-body-text">
-          <span class="highlight">P タンパク質 138g</span>（30%）← 筋肉を守る保険。目標125g以上を毎日クリア<br>
-          <span class="highlight">F 脂質 55g</span>（27%）← 50g未満にしない・質重視<br>
-          <span class="highlight">C 炭水化物 199g</span>（44%）← トレ前後に寄せ、夜は控える<br>
-          ※「3つ選ぶだけごはん」v6で48通り検証済みの実測値。朝は必ずプロテイン1杯
-        </p>
-      </div>
-
-      <div class="rule-card" style="box-shadow:none;border:1px solid #eee;">
-        <p class="rule-title">💪 運動</p>
-        <p class="rule-body-text">
-          ① 週5プラン＋トップセット方式で<b>重量を落とさず継続</b>（減量中でも筋肉+0.5kg）<br>
-          ② トップセットが8回できたら昇格。アプリの「次回○○kgに挑戦」表示に従う<br>
-          ③ 移動を早歩き・階段に（時間を作らずNEATで内臓脂肪を狙う）<br>
-          ④ <b>腹筋</b>：土曜にデッドバグ・リバースクランチ・サイドプランク・デクラインクランチ（約20分）<br>
-          ⑤ <b>昼休みのウォーキング20〜30分</b>を記録対象にした（食後10〜15分空けて早歩き）
-        </p>
-      </div>
-
-      <div class="tip" style="margin-top:8px;">内臓脂肪9→8、体幹部の脂肪-0.7kg。お腹から落ち始めました。今のやり方が正解なので、変えずに12月まで続けるのが最短ルートです。</div>
-    </div>
-
+    <!-- 記録から自動表示 -->
     <div id="analysis-content"></div>
+
+    <!-- 開いて見る資料 -->
+    <details class="ana-fold">
+      <summary>📏 体組成の記録と測り方</summary>
+      <div id="analysis-body-log"></div>
+    </details>
+    <details class="ana-fold">
+      <summary>🏆 これまでの歩み</summary>
+      <p class="rule-body-text">
+        <b>2025年12月〜2026年9月（前のジム）</b><br>
+        スミススクワット 37→52kg／デッドリフト 37→52kg／ベンチ 45→55kg／サイドレイズ 5→9kg<br>
+        1月に47kgで腰を痛めたあと、9月に52kg×8回まで回復<br><br>
+        <b>2026年10月〜（ECOFIT24）</b><br>
+        マシンが変わったので、前のジムの数字とは比べない<br>
+        スクワット 50→57.5kg／レッグプレス 90→120kg／ブルガリアン 10→15kg<br>
+        デッドリフトはラック最下段から始める形に変え、12月に60kg×5回×3
+      </p>
+    </details>
+    <details class="ana-fold">
+      <summary>🔢 ジムの重量の刻み</summary>
+      <p class="rule-body-text">
+        <b>マシン</b>：5kgずつ（ローローは片側2.5kgずつ）<br>
+        <b>ダンベル</b>：10kgまでは細かく、10kgから上は2.5kgずつ<br>
+        <b>バーベル</b>：2.5kgずつ<br>
+        刻みが大きい種目は、重量が動かなくても<b>回数が増えていれば前進</b>
+      </p>
+    </details>
   </div>
 </div>
 
@@ -1443,7 +1224,7 @@
 // ===== データ =====
 // 表示用バージョン。iPhoneが古い版をキャッシュしていないか確認するための目印。
 // 「記録する」ページ最下部に表示される。更新のたびに日付を上げること。
-const APP_VERSION = '2026-12-28a';
+const APP_VERSION = '2026-12-28b';
 
 // パターン別デフォルト種目
 const EXERCISES = {
@@ -2787,105 +2568,195 @@ function saveEditRecord(btn, origDate) {
 }
 
 // ===== 分析ページ =====
+// ===== 分析ページ =====
+// 体組成：測定したら1行足すだけで、上のまとめと表の両方に反映される（古い順）
+const BODY_LOG = [ // InBody
+  { date:'2026-10-03', weight:60.0, fatPct:18.8, fat:11.3, muscle:27.0, water:35.8 },
+  { date:'2026-10-23', weight:58.7, fatPct:17.4, fat:10.2, muscle:27.0, water:35.6 },
+  { date:'2026-11-11', weight:59.7, fatPct:16.9, fat:10.1, muscle:27.6, water:36.4 },
+  { date:'2026-11-15', weight:58.4, fatPct:16.9, fat:9.8,  muscle:27.0, water:35.6 },
+  { date:'2026-11-22', weight:57.7, fatPct:17.2, fat:10.0, muscle:26.6, water:35.0 },
+  { date:'2026-12-13', weight:59.2, fatPct:14.4, fat:8.5,  muscle:28.0, water:37.1 },
+  { date:'2026-12-27', weight:59.1, fatPct:15.2, fat:9.0,  muscle:27.9, water:36.7 }
+];
+const TANITA_LOG = [
+  { date:'2026-06-19', weight:63.9, fatPct:17.6, fat:11.2, muscle:50.0 },
+  { date:'2026-07-23', weight:61.4, fatPct:16.9, fat:10.4, muscle:48.3 },
+  { date:'2026-08-18', weight:60.8, fatPct:17.2, fat:10.5, muscle:47.7 },
+  { date:'2026-09-17', weight:60.6, fatPct:16.2, fat:9.8,  muscle:48.2 },
+  { date:'2026-11-12', weight:59.0, fatPct:13.0, fat:7.7,  muscle:48.6 }
+];
+const WAIST = { before: 80, now: 78.5, date: '2026-12-13' };
+// プログラムページの重量を見直した日。この日までの記録しかない種目は、カードの重量を「次回」として出す
+const CARD_UPDATED = '2026-12-27';
+const WALK_GOAL_MIN = 100;
+
+function shortDate(s) { return Number(s.slice(5,7)) + '/' + Number(s.slice(8,10)); }
+function shortExName(n) { return n.replace(/（.*?）/g, ''); }
+
+function renderBodyAnalysis() {
+  const first = BODY_LOG[0], last = BODY_LOG[BODY_LOG.length - 1];
+  const diff = (a, b) => { const d = Math.round((b - a) * 10) / 10; return (d > 0 ? '+' : d === 0 ? '±' : '') + d.toFixed(1); };
+  const card = (label, val, unit, sub) => `<div class="metric-card"><div class="metric-label">${label}</div><div class="metric-value">${val}<span class="metric-unit">${unit}</span></div><div class="metric-sub">${sub}</div></div>`;
+  const since = shortDate(first.date) + 'から ';
+  document.getElementById('analysis-body').innerHTML = `
+    <div class="ana-lead">📍 今の体（InBody ${shortDate(last.date)}）</div>
+    <div class="metric-grid" style="margin-bottom:8px;">
+      ${card('体脂肪率', last.fatPct.toFixed(1), '%', since + diff(first.fatPct, last.fatPct))}
+      ${card('ウエスト', WAIST.now, 'cm', `${WAIST.before}cmから ${diff(WAIST.before, WAIST.now)}（${shortDate(WAIST.date)}）`)}
+      ${card('脂肪量', last.fat.toFixed(1), 'kg', since + diff(first.fat, last.fat))}
+      ${card('骨格筋量', last.muscle.toFixed(1), 'kg', since + diff(first.muscle, last.muscle))}
+    </div>
+    <div class="tip" style="margin:0 0 14px;"><b>筋肉を残したまま脂肪が減り、減量の目標（15〜16%）に入りました。</b>次は食事を少しずつ戻す段階です。</div>`;
+
+  const table = (log, muscleName) => `<table class="set-table ana-table"><tr><th>日付</th><th>体重</th><th>体脂肪率</th><th>脂肪</th><th>${muscleName}</th></tr>` +
+    log.slice().reverse().map(b => `<tr><td>${shortDate(b.date)}</td><td>${b.weight.toFixed(1)}</td><td>${b.fatPct.toFixed(1)}%</td><td>${b.fat.toFixed(1)}</td><td>${b.muscle.toFixed(1)}</td></tr>`).join('') + '</table>';
+  document.getElementById('analysis-body-log').innerHTML = `
+    <p class="ana-sub">InBody（今のジム）</p>${table(BODY_LOG, '骨格筋')}
+    <p class="ana-sub">TANITA（前のジム・次は1月中旬以降）</p>${table(TANITA_LOG, '筋肉')}
+    <p class="rule-body-text" style="margin-top:10px;">
+      ・<b>InBodyとTANITAの数字は比べない</b>（同じ体でも体脂肪率が約4ポイント違う）<br>
+      ・測るのは<b>朝、何も口にする前</b><br>
+      ・1回の上下では決めない。水分の量で、筋肉も脂肪も1kgほど動く<br>
+      ・ウエストと写真もあわせて見る
+    </p>`;
+}
+
+// その日の「本番の重量」。アシスト種目は補助が軽いほど強いので、一番軽い補助を本番とみなす
+function mainWeightOf(name, sets) {
+  const ws = sets.map(s => Number(s.weight) || 0).filter(w => w > 0);
+  if (ws.length === 0) return 0;
+  const rule = PROMOTION_RULES[name];
+  return (rule && rule.assist) ? Math.min(...ws) : Math.max(...ws);
+}
+
+// プログラムページのカードに書いてある本番1セット目の重量
+function getCardWeight(name) {
+  for (const card of document.querySelectorAll('#page-program .card')) {
+    const n = card.querySelector('.card-name');
+    if (!n || n.textContent.trim() !== name) continue;
+    const row = card.querySelector('tr.row-main');
+    const w = row ? parseFloat(row.children[1].textContent) : NaN;
+    return isNaN(w) ? null : w;
+  }
+  return null;
+}
+
+// 種目の調子：前回の本番セット・次回の重量・ひとこと
+function getExerciseStatus(name) {
+  const recent = getRecentSessions(name, 3);
+  if (recent.length === 0) return null;
+  const rule = PROMOTION_RULES[name] || {};
+  const last = recent[0];
+  const w = mainWeightOf(name, last.sets);
+  if (w <= 0) return null;
+  const repsAt = s => s.sets.filter(x => Number(x.weight) === w).map(x => Number(x.reps) || 0);
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  const st = { name, date: last.date, weight: w, reps: repsAt(last), assist: !!rule.assist, next: w, label: '続ける', cls: 'keep' };
+  const cardW = getCardWeight(name);
+  const p = getStagedPromotion(name);
+
+  if (last.date <= CARD_UPDATED && cardW !== null && cardW !== w) {
+    const harder = rule.assist ? cardW < w : cardW > w;
+    st.next = cardW;
+    st.label = harder ? '重量アップ' : '軽くして立て直す';
+    st.cls = harder ? 'up' : 'down';
+  } else if (p && p.stage === 'go') {
+    st.next = p.target; st.label = '重量アップ'; st.cls = 'up';
+  } else if (p || recent.slice(0, 2).some(r => { const q = getPromotionTarget(name, r.sets); return q && q.current === w; })) {
+    // 前回は届かなくても、その前に達成していれば次の1回で「直近3回のうち2回」になる
+    st.label = 'あと1回達成でアップ'; st.cls = 'near';
+  } else if (recent.length === 3 && recent.every(s => mainWeightOf(name, s.sets) === w)
+             && sum(repsAt(recent[0])) <= sum(repsAt(recent[2]))) {
+    st.label = '3回横ばい'; st.cls = 'down';
+  }
+  if (st.cls === 'up' && rule.caution) st.label += '（腰がOKなら）';
+  return st;
+}
+
+// 月曜始まりの週。今週から過去へ n 週分（記録のない週も0として出す）
+function getWeeklySummary(records, n) {
+  const absSet = new Set(EXERCISES['土'].concat(['デクラインクランチ']));
+  const mon = new Date(todayStr() + 'T00:00:00');
+  mon.setDate(mon.getDate() - (mon.getDay() + 6) % 7);
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const a = new Date(mon); a.setDate(a.getDate() - 7 * i);
+    const b = new Date(a); b.setDate(b.getDate() + 6);
+    const from = dateToStr(a), to = dateToStr(b);
+    const days = new Set(); let walk = 0, abs = false;
+    records.forEach(r => {
+      if (r.date < from || r.date > to) return;
+      r.exercises.forEach(e => {
+        if (!e.sets.some(s => Number(s.reps) > 0)) return;
+        if (e.name === 'ウォーキング（分）') { walk += e.sets.reduce((t, s) => t + (Number(s.reps) || 0), 0); return; }
+        days.add(r.date);
+        if (absSet.has(e.name)) abs = true;
+      });
+    });
+    out.push({ from, days: days.size, walk, abs });
+  }
+  return out;
+}
+
 function renderAnalysis() {
+  renderBodyAnalysis();
   const records = getRecords();
   const container = document.getElementById('analysis-content');
   if (records.length < 2) {
-    container.innerHTML = '<div class="analysis-empty">記録が2回以上あると<br>分析が表示されます</div>';
+    container.innerHTML = '<div class="analysis-empty">記録が2回以上あると<br>種目ごとの調子が表示されます</div>';
     return;
   }
 
-  const totalSessions = records.length;
-  const days = Math.round((new Date(records[0].date) - new Date(records[records.length-1].date)) / 86400000) + 1;
-
-  // 種目ごとの最高重量推移
-  const exMap = {};
-  records.slice().reverse().forEach(r => {
-    r.exercises.forEach(e => {
-      if (!exMap[e.name]) exMap[e.name] = [];
-      const maxW = Math.max(...e.sets.map(s => s.weight));
-      exMap[e.name].push({ date: r.date, maxWeight: maxW, sets: e.sets });
-    });
-  });
-
-  // 進捗計算
-  const progressRows = Object.entries(exMap).map(([name, data]) => {
-    if (data.length < 2) return null;
-    const first = data[0].maxWeight;
-    const last = data[data.length-1].maxWeight;
-    const diff = last - first;
-    return { name, first, last, diff };
-  }).filter(Boolean).sort((a,b) => b.diff - a.diff);
-
-  const maxDiff = Math.max(...progressRows.map(r => Math.abs(r.diff)), 1);
-
-  const progressHTML = progressRows.map(r => {
-    const barW = Math.max(Math.round(Math.abs(r.diff) / maxDiff * 100), 4);
-    const color = r.diff >= 0 ? '#1D9E75' : '#e74c3c';
-    const sign = r.diff >= 0 ? '+' : '';
-    return `
-      <div class="ex-progress-row">
-        <span class="ex-progress-name">${r.name.replace('（マシン）','').replace('（バーベル）','')}</span>
-        <div class="ex-progress-bar-wrap"><div class="ex-progress-bar" style="width:${barW}%;background:${color};"></div></div>
-        <span class="ex-progress-val" style="color:${color};">${sign}${r.diff}kg</span>
+  // 種目ごとの調子（今のプログラムの種目だけ・曜日順）
+  const planNames = [...new Set(['月','火','水','木','金'].flatMap(d => EXERCISES[d]))];
+  const statusHTML = planNames.map(getExerciseStatus).filter(Boolean).map(s => {
+    const pre = s.assist ? '補助' : '';
+    return `<div class="st-row">
+        <div class="st-main"><div class="st-name">${shortExName(s.name)}</div><div class="st-last">前回 ${shortDate(s.date)}：${pre}${s.weight}kg × ${s.reps.join('・')}回</div></div>
+        <div class="st-side"><div class="st-next">次回 ${pre}${s.next}kg</div><span class="st-tag st-${s.cls}">${s.label}</span></div>
       </div>`;
   }).join('');
 
-  // 週別頻度（直近8週）
-  const weekMap = {};
-  records.forEach(r => {
-    const d = new Date(r.date);
-    const mon = new Date(d); mon.setDate(d.getDate() - d.getDay() + 1);
-    const key = dateToStr(mon);
-    if (!weekMap[key]) weekMap[key] = 0;
-    weekMap[key]++;
+  // 週ごとのまとめ
+  const weekHTML = getWeeklySummary(records, 6).map((w, i) =>
+    `<tr><td>${i === 0 ? '今週' : shortDate(w.from) + '〜'}</td><td>${w.days}日</td><td class="${w.walk >= WALK_GOAL_MIN ? 'ana-ok' : ''}">${w.walk}分</td><td class="${w.abs ? 'ana-ok' : ''}">${w.abs ? '✓' : '―'}</td></tr>`).join('');
+
+  // グラフ用：種目ごとの本番重量
+  const exMap = {};
+  records.slice().reverse().forEach(r => {
+    r.exercises.forEach(e => {
+      const w = mainWeightOf(e.name, e.sets);
+      if (w > 0) (exMap[e.name] = exMap[e.name] || []).push({ date: r.date, maxWeight: w });
+    });
   });
-  const weeks = Object.entries(weekMap).sort((a,b) => a[0].localeCompare(b[0])).slice(-8);
-  const freqHTML = weeks.map(([week, count]) => {
-    const dots = Array.from({length:7}, (_,i) => `<div class="freq-dot ${i < count ? '' : 'rest'}"></div>`).join('');
-    const label = week.slice(5).replace('-','/') + '〜';
-    return `<div class="freq-row"><span class="freq-label">${label}</span><div class="freq-dots">${dots}</div></div>`;
-  }).join('');
-
-  // 最近の主要種目
-  const keyExercises = ['ベンチプレス','ラットプルダウン','デッドリフト（バーベル）'];
-  const recentHTML = keyExercises.map(exName => {
-    const data = exMap[exName];
-    if (!data || data.length === 0) return '';
-    const latest = data[data.length-1];
-    const best = Math.max(...data.map(d => d.maxWeight));
-    return `<div class="ex-progress-row"><span class="ex-progress-name">${exName.replace('（バーベル）','')}</span><div class="ex-progress-bar-wrap"></div><span class="ex-progress-val">${latest.maxWeight}kg</span></div>`;
-  }).join('');
-
   window._chartExMap = exMap;
   const chartable = Object.keys(exMap).filter(n => exMap[n].length >= 2);
-  const chartOpts = chartable.map(n => `<option value="${n}">${n}</option>`).join('');
+  const opt = n => `<option value="${n}">${n}</option>`;
+  const nowEx = planNames.filter(n => chartable.includes(n));
+  const oldEx = chartable.filter(n => !planNames.includes(n));
+  const chartOpts = `<optgroup label="今のプログラム">${nowEx.map(opt).join('')}</optgroup>` +
+    (oldEx.length ? `<optgroup label="以前の種目・代替">${oldEx.map(opt).join('')}</optgroup>` : '');
 
   container.innerHTML = `
-    <div class="metric-grid">
-      <div class="metric-card"><div class="metric-label">総セッション数</div><div class="metric-value">${totalSessions}<span style="font-size:14px;font-weight:400;color:#999;">回</span></div><div class="metric-sub">記録期間 ${days}日</div></div>
-      <div class="metric-card"><div class="metric-label">平均頻度</div><div class="metric-value">${(totalSessions / days * 7).toFixed(1)}<span style="font-size:14px;font-weight:400;color:#999;">回/週</span></div><div class="metric-sub">目標：週2〜3回</div></div>
+    <div class="analysis-section">
+      <div class="analysis-section-title">🏋️ 種目ごとの調子</div>
+      ${statusHTML || '<p style="font-size:13px;color:#aaa;">データが不足しています</p>'}
     </div>
 
     <div class="analysis-section">
-      <div class="analysis-section-title">🏋️ 種目別の重量変化（初回→最新）</div>
-      ${progressRows.length > 0 ? progressHTML : '<p style="font-size:13px;color:#aaa;">データが不足しています</p>'}
+      <div class="analysis-section-title">📅 週ごとのまとめ</div>
+      <table class="set-table ana-table"><tr><th>週</th><th>筋トレ</th><th>ウォーキング</th><th>腹筋</th></tr>${weekHTML}</table>
+      <p class="ana-note">目標：ウォーキングは週${WALK_GOAL_MIN}分、腹筋は週1回</p>
     </div>
 
     <div class="analysis-section">
-      <div class="analysis-section-title">📈 種目別の重量推移</div>
+      <div class="analysis-section-title">📈 重量の推移</div>
       ${chartable.length > 0 ? `<select id="chart-ex-select" class="record-ex-select" style="margin-bottom:10px;width:100%;" onchange="renderExerciseChart(this.value)">${chartOpts}</select><div id="ex-chart"></div>` : '<p style="font-size:13px;color:#aaa;">データが不足しています</p>'}
-    </div>
-
-    <div class="analysis-section">
-      <div class="analysis-section-title">📅 週別トレーニング頻度（直近8週）</div>
-      ${freqHTML || '<p style="font-size:13px;color:#aaa;">データが不足しています</p>'}
-      <p style="font-size:11px;color:#aaa;margin-top:8px;">🔴=トレーニング　⚪=休み（週7日で表示）</p>
-    </div>
-  `;
+    </div>`;
 
   if (chartable.length > 0) {
-    const def = chartable.includes('ベンチプレス') ? 'ベンチプレス' : chartable[0];
+    const def = nowEx[0] || chartable[0];
     document.getElementById('chart-ex-select').value = def;
     renderExerciseChart(def);
   }
@@ -2906,7 +2777,8 @@ function renderExerciseChart(name) {
   const x = i => padL + (W - padL - padR) * (i / (pts.length - 1));
   const y = w => padT + (H - padT - padB) * (1 - (w - min) / (max - min));
   const line = pts.map((p, i) => `${x(i).toFixed(1)},${y(p.maxWeight).toFixed(1)}`).join(' ');
-  const best = Math.max(...ws);
+  const isAssist = !!(PROMOTION_RULES[name] && PROMOTION_RULES[name].assist);
+  const best = isAssist ? Math.min(...ws) : Math.max(...ws); // アシストは補助が軽いほど強い
   const dots = pts.map((p, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(p.maxWeight).toFixed(1)}" r="3.5" fill="${p.maxWeight === best ? '#1D9E75' : '#c0392b'}"/>`).join('');
   const labels = pts.map((p, i) => {
     if (i === 0 || i === pts.length - 1 || (p.maxWeight === best && pts.findIndex(q => q.maxWeight === best) === i)) {
@@ -2923,7 +2795,7 @@ function renderExerciseChart(name) {
       <text x="${padL}" y="${H - 8}" font-size="10" fill="#aaa">${d0}</text>
       <text x="${W - padR}" y="${H - 8}" font-size="10" fill="#aaa" text-anchor="end">${d1}</text>
     </svg>
-    <p style="font-size:11px;color:#aaa;margin-top:4px;">各日の最大重量の推移（直近${pts.length}回）　🟢=自己ベスト</p>`;
+    <p style="font-size:11px;color:#aaa;margin-top:4px;">${isAssist ? '補助の重さ（下がるほど強い）' : '各日の一番重いセット'}・直近${pts.length}回　🟢=この期間のベスト</p>`;
 }
 
 // ===== CSV出力 =====
